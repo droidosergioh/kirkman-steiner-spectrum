@@ -1,0 +1,12 @@
+Chromium 140.0.7339.186
+PASS  default 27 / 7, local worker
+PASS  21 viewport widths, default schedule
+PASS  pair lookup, invalid input, round boundaries, keyboard
+PASS  9 exported CSVs match Python digests, 9 reimports, dark theme and paging
+PASS  relabeling that breaks closure rejected, incomplete schedule rejected
+PASS  impossible and malformed inputs rejected, exact 255-digit order result
+PASS  singleton, four-digit pair search, 6,003-point browser maximum
+PASS  full numerical input check from the browser
+PASS  cancellation and recovery, no external HTTP requests or script errors
+PASS  local fallback, touch viewport, CSV, offline
+PASS  standalone checker

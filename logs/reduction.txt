@@ -1,0 +1,2 @@
+PASS  masks=21  rows=936  rows_with_two_marks=0
+PASS  intervals=308  pairs_of_orders=114730  via_rules=114167  direct=563  uncovered=0

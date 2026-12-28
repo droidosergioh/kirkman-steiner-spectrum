@@ -1,0 +1,9 @@
+50 5725
+100 16450
+150 32175
+200 52900
+250 78625
+300 109350
+PASS parameter verification
+Totals {'systems': 114730, 'rounds': 146786332, 'triples': 155456378000, 'pairs': 466369134000, 'inner_pairs': 23379941739, 'subproblems': 801365}
+Rules {'direct': 563, 'end': 4075, 'fano': 67, 'four2': 80, 'four3': 6826, 'four4': 2665, 'four5': 38, 'four6': 350, 'inter': 10, 'mark': 1435, 'max': 29, 'six': 26064, 'tail': 213, 'tri2': 1048, 'tri3': 34996, 'tri4': 36049, 'tri6': 12, 'trip': 210}

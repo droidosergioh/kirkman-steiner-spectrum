@@ -1,0 +1,5 @@
+Python and C++ agree
+base  21 designs  63300 pairs
+frame  41 designs  487764 pairs
+Total  62 designs  551064 pairs
+PASS  uniform and Fano bases

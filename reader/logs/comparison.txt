@@ -1,0 +1,14 @@
+100 81 25
+200 117 27
+300 141 69
+400 165 63
+500 189 9
+600 207 13
+700 219 99
+800 237 57
+900 249 115
+992 5955 931
+993 5961 931
+PASS  schedules 993 pairs 80785842 rules 19
+direct end fano four2 four3 four4 four5 four6 inter mark max six tail tiny tri2 tri3 tri4 tri6 trip
+PASS  all labels agree with the Python output

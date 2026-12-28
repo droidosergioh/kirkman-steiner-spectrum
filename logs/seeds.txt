@@ -1,0 +1,4 @@
+order distribution  1=57  3=303  5=48  7=45  9=23  11=34  13=33  17=11  19=4  21=1  25=3  37=1
+PASS  systems=563  representatives=1030694  triples=3903784  pairs=11711352
+PASS  expanded SHA-256 84e72a65ad155b6c3302efca18dad7ce246ee4a86c93d5cfc1f111753338b59c
+PASS  byte-for-byte match to decompressed systems.xz

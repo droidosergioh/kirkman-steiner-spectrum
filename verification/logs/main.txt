@@ -1,0 +1,11 @@
+main
+  Uncompressed bytes 194198485 SHA-256 4ad167123a559cf7475769fd1518334fd39b5ba932fc48b28adea0f2a8ff6b2d
+  Roots 28 including Review.orderSpectrum, Review.labelledSpectrum, Frames.subsystemSpectrum
+  Axioms Classical.choice, Quot.sound, propext
+  Records 17580 | inductive groups 408 | types 408 | constructors 464 | recursors 410 | named entries 18454
+  Running nanoda_bin-main
+  PASS nanoda_bin Checked 18454 declarations with no errors
+  Replacing the type of Review.orderSpectrum with False in the temporary copy
+  Running nanoda_bin-control-main
+  PASS negative control, mismatched type triggered the equality assertion
+PASS proof replay

@@ -1,0 +1,1 @@
+PASS 308 schedules, 823435074 pairs, 274478358 triples, 10 rules.

@@ -1,0 +1,1 @@
+PASS 8 external round trips, 937452 pairs, reversed rows with BOM, 19 corrupted files rejected.

@@ -1,0 +1,35 @@
+Checked all 114730 finite allocation choices
+Found a row for each of 190 different requests
+Checked 104 recursively built fillings
+Rejected 9 inadmissible inputs
+(1/993)  v=3 u=1
+(51/993)  v=57 u=15
+(101/993)  v=81 u=27
+(151/993)  v=99 u=43
+(201/993)  v=117 u=31
+(251/993)  v=129 u=57
+(301/993)  v=147 u=1
+(351/993)  v=153 u=75
+(401/993)  v=165 u=67
+(451/993)  v=177 u=45
+(501/993)  v=189 u=13
+(551/993)  v=195 u=67
+(601/993)  v=207 u=15
+(651/993)  v=213 u=61
+(701/993)  v=219 u=103
+(751/993)  v=231 u=27
+(801/993)  v=237 u=61
+(851/993)  v=243 u=91
+(901/993)  v=249 u=117
+(951/993)  v=321 u=37
+(988/993)  v=1863 u=931
+(989/993)  v=3003 u=931
+(990/993)  v=3777 u=931
+(991/993)  v=4125 u=931
+(992/993)  v=5955 u=931
+(993/993)  v=5961 u=931
+Python and C++ agree
+built  993 designs  80785842 pairs
+Total  993 designs  80785842 pairs
+direct=478 end=68 fano=41 four2=60 four3=3 four4=2 four5=2 four6=4 inter=2 mark=80 max=29 six=12 tail=27 tiny=85 tri2=52 tri3=3 tri4=5 tri6=4 trip=36
+PASS  recursive constructions

@@ -1,0 +1,94 @@
+theorem Frames.subsystemSpectrum (v u : Nat) (p : LT.lt (OfNat.ofNat 0) u) :
+  Iff (Frames.ExistsKTS v u)
+    (And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v))) :=
+  _
+
+theorem Frames.subsystemSufficient :
+  forall {v u : Nat},
+  And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v)) →
+  Frames.ExistsKTS v u :=
+  _
+
+theorem Frames.subsystemNecessary :
+  forall {v u : Nat},
+  LT.lt (OfNat.ofNat 0) u → Frames.ExistsKTS v u → And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+    (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+      (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v)) :=
+  _
+
+theorem Frames.Embedding.all (δ m k : Nat) (d : LE.le δ (OfNat.ofNat 1))
+  (lo : LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) δ) m) :
+  Frames.Embedding.Goal k δ m :=
+  _
+
+theorem Frames.Embedding.Cover.cover0 : Frames.Embedding.Window (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 154) := _
+
+theorem Frames.Embedding.Cover.cover1 : Frames.Embedding.Window (OfNat.ofNat 1) (OfNat.ofNat 1) (OfNat.ofNat 154) := _
+
+theorem Frames.Bank.case_d681_141 : Frames.ExistsKTS (OfNat.ofNat 681) (OfNat.ofNat 141) := _
+
+theorem Frames.maximumAll (v : Nat) (lo : LE.le (OfNat.ofNat 9) v)
+  (ok : Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3)) :
+  And (Frames.ExistsKTS v (Frames.largest v)) (forall (u : Nat), Frames.ExistsKTS v u → LE.le u (Frames.largest v)) :=
+  _
+
+theorem Frames.fanoSpectrum (v : Nat) :
+  Iff (Frames.ExistsKTS v (OfNat.ofNat 7))
+    (And (LE.le (OfNat.ofNat 15) v) (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))) :=
+  _
+
+theorem Review.formulations :
+  forall {X : Type 0} [inst._@.Frames.Unordered.3066878287._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → LT.lt (Finset.card S) (Fintype.card X) → Iff
+    (Exists (fun (R : Review.Family X) => And (Review.IsKirkman R) (Review.IsSubsystem R S)))
+    (Frames.ExistsKTS (Fintype.card X) (Finset.card S)) :=
+  _
+
+theorem Review.setSpectrum :
+  forall {X : Type 0} [inst._@.Frames.Unordered.881605801._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → LT.lt (Finset.card S) (Fintype.card X) → Iff
+    (Exists (fun (R : Finset (Finset (Finset X))) => And (Review.IsKirkman R) (Review.IsSubsystem R S)))
+    (And (Eq (HMod.hMod (Fintype.card X) (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And
+        (Or (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 1))
+          (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card S)) (OfNat.ofNat 1)) (Fintype.card X)))) :=
+  _
+
+theorem Review.labelledSpectrum :
+  forall {X : Type 0} [inst._@.Frames.Unordered.2637804762._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → Iff
+    (Exists
+      (fun (R : Finset (Finset (Finset X))) =>
+      And (Review.IsKirkman R) (And (LT.lt (Finset.card S) (Fintype.card X)) (Review.IsSubsystem R S))))
+    (And (Eq (HMod.hMod (Fintype.card X) (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And
+        (Or (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 1))
+          (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card S)) (OfNat.ofNat 1)) (Fintype.card X)))) :=
+  _
+
+theorem Review.orderSpectrum (v u : Nat) (pos : LT.lt (OfNat.ofNat 0) u) :
+  Iff
+    (Exists
+      (fun (R : Finset (Finset (Finset (Fin v)))) =>
+      Exists
+        (fun (S : Finset (Fin v)) =>
+        And (Review.IsKirkman R)
+          (And (Eq (Finset.card S) u) (And (LT.lt (Finset.card S) v) (Review.IsSubsystem R S))))))
+    (And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18454 declarations with no errors

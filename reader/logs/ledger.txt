@@ -1,0 +1,12 @@
+PASS full ledger 308 windows and 114730 schedules
+rounds 146786332
+triples 155456378000
+pairs 466369134000
+inner_pairs 23379941739
+subproblems 801365
+Python matches in this region from expected.csv 894
+Python matches from witness.csv 891
+Distinct Python matches in the finite region 1286
+Rules {'direct': 563, 'end': 4075, 'fano': 67, 'four2': 80, 'four3': 6826, 'four4': 2665, 'four5': 38, 'four6': 350, 'inter': 10, 'mark': 1435, 'max': 29, 'six': 26064, 'tail': 213, 'tri2': 1048, 'tri3': 34996, 'tri4': 36049, 'tri6': 12, 'trip': 210}
+Frequencies of numbers of distinct subproblems {1: 659, 2: 6283, 3: 9458, 4: 7291, 5: 9012, 6: 12830, 7: 16053, 8: 22690, 9: 11254, 10: 8560, 11: 5262, 12: 1862, 13: 1665, 14: 1851}
+Ledger SHA-256 5972bd9cce2675c0b2d506a675b5f761a23b161c5d1167f66052abdd5ab6ca3a

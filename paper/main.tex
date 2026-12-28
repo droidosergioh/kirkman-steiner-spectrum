@@ -1,0 +1,1317 @@
+\documentclass[12pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[sc,osf]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype,booktabs,enumitem,fancyvrb}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=25mm,right=25mm,headheight=25pt]{geometry}
+\usepackage{fancyhdr,xcolor,tikz}
+\usetikzlibrary{calc,arrows.meta}
+\definecolor{ink}{HTML}{123D50}
+\definecolor{ruleblue}{HTML}{8BA2A9}
+\definecolor{pool}{HTML}{146C66}
+\definecolor{earth}{HTML}{934025}
+\definecolor{mist}{HTML}{E6F2F1}
+\definecolor{water}{HTML}{DFEAF4}
+\definecolor{sand}{HTML}{FAEDDF}
+\usepackage[colorlinks=true,citecolor=pool,linkcolor=ink,urlcolor=pool,pdfencoding=auto,
+ pdftitle={The Steiner subsystem spectrum of Kirkman triple systems},
+ pdfauthor={Sergio Hernandez Lopez},pdfsubject={Combinatorial design theory, resolvable triple systems}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{The Steiner subsystem spectrum of Kirkman triple systems}}
+\fancyhead[R]{\small\color{ink}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ruleblue}\leaders\hrule height .35pt\hfill}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\renewcommand{\headrule}{}\fancyfoot[C]{\small\thepage}}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.5pt}
+\setlist{nosep,topsep=3pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\raggedbottom
+\widowpenalty=9500\clubpenalty=9500
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\KTS}{\operatorname{KTS}}
+\newcommand{\STS}{\operatorname{STS}}
+\newcommand{\TD}{\operatorname{TD}}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\F}[2]{F_{#1}(#2)}
+\newcommand{\PD}[3]{P_{#1}(#2,#3)}
+\newcommand{\KD}[3]{K_{#1}(#2,#3)}
+\newcommand{\cl}[1]{\left\lceil#1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ty}[1]{\texttt{\small #1}}
+\newcommand{\kind}[1]{\par\medskip\noindent{\color{ink}\bfseries #1}\enspace\ignorespaces}
+\newcommand{\tabcap}[1]{\par\refstepcounter{table}\smallskip\noindent{\small\textbf{Table \thetable.} #1\par}\smallskip}
+\newcommand{\figcap}[1]{\par\refstepcounter{figure}\smallskip\noindent{\small\textbf{Figure \thefigure.} #1\par}\smallskip}
+\makeatletter\newcommand{\readrows}[1]{\@@input #1.tex }\makeatother
+\begin{document}
+\thispagestyle{first}
+
+\begin{center}
+{\LARGE\bfseries The Steiner subsystem spectrum\\[4pt]
+of Kirkman triple systems\par}
+\medskip
+{\normalsize\textbf{Sergio Hernandez Lopez}}\quad$\cdot$\quad{\small Preprint\quad$\cdot$\quad 28 December 2026}
+\end{center}
+\begin{abstract}
+We determine all pairs of positive integers $(v,u)$ for which a Kirkman
+triple system of order $v$ contains a proper Steiner triple subsystem
+of order $u$. The necessary conditions $v\equiv3\pmod6$,
+$u\equiv1,3\pmod6$ and $v\ge2u+1$ suffice. This answers the existence
+question attributed to Stinson by Dukes and Lamken. We assign both a size and a number of marked points
+to each point of a transversal design. A family of nonuniform Kirkman
+frames permits the two sums to vary almost independently. Filling one
+group without a prescribed subsystem on the common points gives
+overlapping intervals of orders. We prove coverage arithmetically
+outside a finite region and supply exact incidence certificates inside
+it. A Lean formalization verifies the full equivalence. Given the fixed data, a resolution can be constructed in a number of
+word operations linear in the number of output triples.
+\end{abstract}
+
+\section{The subsystem existence problem}\label{sec:intro}
+
+A Steiner triple system $\STS(v)$ consists of triples on $v$ points
+such that every pair of distinct points occurs exactly once. A resolution
+partitions the triples into \emph{parallel classes}, each of which partitions
+the points. A Kirkman triple system $\KTS(v)$ is an $\STS(v)$ with a
+resolution.
+
+Mark $u$ of the points. The marked set supports an $\STS(u)$ precisely
+when no triple has exactly two marked points. We call such a set
+\emph{closed}. We allow the one-point system with no triples. We seek
+one resolution with one closed set of the specified size. We may choose
+both systems. The marked points can be specified in advance by
+relabeling. Their internal triples need have no resolution of their own.
+
+\begin{theorem}\label{th:main}
+Let $u,v$ be positive integers. A $\KTS(v)$ containing a proper
+$\STS(u)$ exists if and only if
+\begin{equation}\label{eq:main}
+ v\equiv3\pmod6,\qquad
+ u\equiv1\ \text{or}\ 3\pmod6,\qquad v\ge 2u+1 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Necessity]
+In either system the triples through a point pair up all other points.
+Thus both orders are odd. Since $v>u\ge1$, the
+ambient system has a parallel class. Thus $3\mid v$, and counting the $u(u-1)/6$ marked triples gives the two possible
+residues for $u$. A point outside the subsystem lies in $(v-1)/2$
+triples. Each contains at most one marked point, and all $u$ marked
+points must occur with the outside point.
+\end{proof}
+
+\kind{Two consequences.}
+At each admissible order $v\ge3$ the largest attainable proper
+subsystem has order $(v-1)/2$ for $v\equiv3\pmod{12}$ and $(v-3)/2$
+for $v\equiv9\pmod{12}$. Also, a Fano plane occurs in some $\KTS(v)$
+at exactly the orders $v\equiv3\pmod6$ with $v\ge15$.
+
+\newpage
+\subsection{Background and strategy}\label{sec:strategy}
+Dukes and Lamken \cite[pp.~2, 15--16 of the preprint]{DL} identify
+this question as Problem~4 in Stinson's survey \cite{St}.
+A related question requires the subsystem itself to be Kirkman, with its
+parallel classes induced by the ambient resolution. The corresponding
+bound is $v\ge3u$ when both orders are $3$ modulo six \cite{RS,St}.
+Here the lower bound is smaller, and the inner system can even have
+order $1$ modulo six.
+
+Dukes and Lamken proved sufficiency at $v=2u+1$ for every $u\equiv1
+\pmod6$. At $v=2u+3$ and $u\equiv3\pmod6$ their Theorem~1.2 left the
+three possible exceptions
+\[
+  (v,u)=(501,249),\quad (645,321),\quad (1077,537).
+\]
+Their Proposition~5.6 gives existence for $v\ge 3u$ when $u\equiv3$
+and $v\ge6u+3$ when $u\equiv1$ modulo six. They also obtained bounds
+for fixed offsets from $2u$. They singled out the Fano cases at
+$v=27,33,39$ as unresolved. Earlier studies of small orders include
+Colbourn and Ling \cite{CL} and Kokkala and \"Osterg{\aa}rd \cite{KO}.
+
+\kind{The two parameters.}
+Throughout the sufficiency proof write
+\begin{equation}\label{eq:units}
+ v=6m+3,\qquad u=6k+t,\qquad t=1+2\delta,\qquad
+ \delta\in\{0,1\}.
+\end{equation}
+With these residues the numerical condition is simply
+\[
+                         m\ge L,\qquad L=2k+\delta.
+\]
+We induct on $m$, allowing $k$ to vary and keeping $\delta$ fixed.
+For a given $k$, we produce intervals of $m$, each covering several
+offsets from $2u$. There are three steps.
+
+\begin{enumerate}[leftmargin=1.65em,itemsep=4pt]
+\item Divide the points outside a common set into groups. A frame
+schedules every pair from different groups. A filling in each group
+accounts for the remaining pairs. Only one filling has to cover the
+pairs internal to the common set.
+\item Build the frame from a grid. We vary the size of one or two
+columns to change $m$. Varying the number of marked cells in each
+column controls $k$. A cell with fewer marks can have the same size
+as its neighbours.
+\item For $k\ge155$ we need just five interval constructions.
+For $1\le k<155$ and $L\le m\le 6k+62$, a finite calculation uses
+several more. The case $m\ge6k+63$ has a uniform construction.
+\end{enumerate}
+
+\kind{Reading the proof.}
+Sections~\ref{sec:frames}--\ref{sec:fillings} give the constructions
+and their inputs. Sections~\ref{sec:mainranges}--\ref{sec:infinite}
+settle the unbounded ranges. Sections~\ref{sec:extra}--\ref{sec:finite}
+complete the finite reduction. Section~\ref{sec:checking} explains how
+to check the supplied data and the proof.
+
+\kind{A useful distinction.}
+The number of internal triples may vary across classes. For example,
+mark any triple in a $\KTS(9)$. One class contains that triple and the
+other three contain no internal triple. At $v=2u+1$ the count is
+forced. Every outside point meets a mark in every class, so there are
+$(u+1)/2$ singly marked triples and $(u-1)/6$ internal triples in
+each class. Even this uniform count need not give a resolution on the
+marks, since $u\equiv1\pmod6$.
+
+\newpage
+\section{Marked frames and shared points}\label{sec:frames}
+
+A \emph{Kirkman frame} has a partition of the points into groups of
+even orders $g_i$. Its triples meet any group in at most one point,
+and cover every pair from distinct groups exactly once. There are
+$g_i/2$ partial classes missing group $i$, each partitioning the
+points outside that group. We may include a group of order zero.
+A marking of the frame is valid if no triple has exactly two marks.
+We can erase all marks, or mark any subset of a single group.
+
+Take integers $s,h\ge0$, $0\le a\le s$. In the main construction
+a group has $6s$ points, $6a$ marked.
+Its \emph{weight} is $s$, and its mark count in units of six is $a$.
+The common set $Z$ has $c=6h+3$ points, $t$ marked as in
+\eqref{eq:units}. Define two fillings on this group and $Z$.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item $\PD h s a$ has $3s$ classes partitioning all $6s+c$ points and
+$(c-1)/2$ further classes partitioning the group alone. Every pair
+occurs once except that pairs internal to $Z$ never occur.
+\item $\KD h s a$ is a full Kirkman system on the $6s+c$ points.
+Order its $3s+(c-1)/2$ classes arbitrarily and distinguish the first
+$3s$. Here $Z$ has no required internal structure.
+\end{itemize}
+Both fillings exclude triples with exactly two marks. Local markings
+may cover all points, as in $\KD000$ for $\delta=1$. The points
+outside $Z$ are private to the group.
+
+\begin{lemma}[Filling]\label{lem:fill}
+Suppose a marked frame has groups $(s_i,a_i)$ in these units.
+Fill all groups with $\PD h{s_i}{a_i}$, except for one group $j$,
+which takes $\KD h{s_j}{a_j}$. The result is a full system with
+\[
+           m=h+\sum_i s_i,\qquad k=\sum_i a_i.
+\]
+Using partial fillings in every group instead gives
+$\PD h{\sum_i s_i}{\sum_i a_i}$.
+\end{lemma}
+
+\begin{proof}
+Identify $Z$ and the private groups with their copies, always
+matching marks to marks. Append the first $3s_i$
+classes of each filling, one by one, to the frame classes missing group
+$i$. Combine the remaining classes across all groups by position.
+These last classes use $Z$ exactly once in the full construction and
+omit it in the partial construction. Pairs between groups occur in
+the frame. All other pairs involving a group occur in its filling.
+Pairs internal to $Z$ occur only in the full filling, if present.
+The marks are respected on each constituent triple.
+\end{proof}
+
+\kind{Why the last group matters.}
+For a full filling, start with any system of parameters
+$(m',k')=(s+h,a)$. Choose $t$ marked and $c-t$ unmarked points as
+$Z$ and relabel. This is possible for $a\le s$. Demanding a
+prescribed subsystem on $Z$ in the last group would lose this freedom.
+
+\begin{center}
+\begin{tikzpicture}[x=1.51cm,y=0.43cm,every node/.style={font=\small}]
+\foreach \x/\lab in {0/G_1,1/G_2,2/G_3,3/G_4,4/Z}
+  \node at (\x+.5,5.55){$\lab$};
+\foreach \i in {1,2,3,4}{
+  \node[anchor=east] at (-.08,5.5-\i){$3s_{\i}$ classes};
+  \foreach \j in {1,2,3,4,5}{
+    \ifnum\i=\j
+      \ifnum\i=4 \def\shade{sand}\def\name{K_4}\else\def\shade{mist}\def\name{P_{\i}}\fi
+    \else
+      \ifnum\j=5
+        \ifnum\i=4 \def\shade{sand}\def\name{K_4}\else\def\shade{mist}\def\name{P_{\i}}\fi
+      \else \def\shade{water}\def\name{F}\fi
+    \fi
+    \fill[\shade] (\j-.98,5.04-\i) rectangle (\j-.02,5.96-\i);
+    \node[ink] at (\j-.5,5.5-\i){$\name$};
+  }}
+\node[anchor=east] at (-.08,.5){$(c-1)/2$ classes};
+\foreach \i in {1,2,3,4,5}{
+  \ifnum\i<4 \def\shade{mist}\def\name{P_{\i}}\else\def\shade{sand}\def\name{K_4}\fi
+  \fill[\shade] (\i-.98,.04) rectangle (\i-.02,.96);
+  \node[ink] at (\i-.5,.5){$\name$};}
+\end{tikzpicture}
+\end{center}
+\figcap{Which ingredient covers each group of points in a class.
+Here $F$ denotes the frame, $P_i$ a partial filling, and $K_4$
+the full filling. Only $K_4$ may use a pair inside $Z$.}\label{fig:fill}
+
+\newpage
+\subsection{Building the outer frame}\label{sec:grid}
+A grid $\TD(b,q)$ consists of $q^2$ rows, each selecting one of $q$
+cells in each of $b$ columns. In any two columns every ordered pair
+of cells occurs exactly once. We use $b=5,6$. It is convenient to draw
+a grid by its columns, with each column listing its $q$ cells, and a
+row by a selection of one cell from each list.
+
+\begin{lemma}[Weighted construction]\label{lem:grid}
+Give each cell $x$ a weight $s_x$ and mark count $a_x$, with
+$0\le a_x\le s_x$. Suppose on every row there is a marked frame
+with one group $(s_x,a_x)$ per selected cell. Then there is a marked
+frame with one group per column and parameters
+$(\sum_x s_x,\sum_x a_x)$ summed within that column.
+\end{lemma}
+\begin{proof}
+Replace each cell by $6s_x$ points, of which $6a_x$ are marked, and
+identify the copies of each cell group by bijections preserving marks.
+For cell
+$x$ number the classes missing its group from $1$ to $3s_x$ in every
+row selecting it. Merge classes with a common number over these rows.
+Each cell of another column is selected with $x$ exactly once, so the
+merged class partitions everything outside the column of $x$.
+This gives the required number of classes per column. A pair in two
+different columns occurs in its unique row and a same-column pair
+never occurs. All constituent triples respect the marking.
+\end{proof}
+
+This is a weighted form of the fundamental construction
+\cite{Wil,DL}. The argument also permits a zero-weight cell. It contributes
+neither points nor missing classes. Section~\ref{sec:masks} uses
+the ability to vary the marks among cells of the same column.
+
+\kind{A small instance of the construction.}
+Take a five-column grid of order four. Activate two cells in
+each of the first three columns and none in the other two, so that
+no row selects exactly two active cells. Section~\ref{sec:masks}
+gives explicit choices. Assign weight two to every cell, marking
+six points in an active cell. Each of the $16$ row frames now has
+five groups of size twelve. Four rows use three marked groups and
+the other twelve use one.
+The combined frame has five groups of size $48$. Its first three
+groups each have twelve marks, with none in the other two.
+
+\begin{lemma}[Inflating the weights]\label{lem:inflate}
+A marked frame can be replaced by one with every group size
+multiplied by three and each group retaining its number of marks.
+\end{lemma}
+\begin{proof}
+Give every point three copies indexed by $\ZZ_3$, retaining a mark
+only on copy zero of a marked point. For a triple $(x,y,z)$ use
+\[
+             \{x_i,y_{i+j},z_{i+2j}\},\qquad i,j\in\ZZ_3 .
+\]
+For each old class, use one new class per $j$, taking all $i$.
+The three coordinate forms are pairwise independent, so each pair
+of copies of two old points of the triple occurs once. Two zero
+coordinates force all three to be zero. Thus any two marks still
+force a third.
+\end{proof}
+
+\kind{Grid orders.}
+For $q\ge5$ coprime to six, take
+$(x,y,x+y,x+2y,x+3y,x+4y)$ over $\ZZ_q$. All required slope
+differences are units. In addition we use six columns for
+$q=8,9,12,14,15,27$ and five columns for $q=4,20$. We may drop
+the last column of a six-column grid. For the mask checks we also
+tabulate the regular orders $5,7$, giving ten small arrays in all.
+See Section~\ref{sec:masks}.
+
+\newpage
+\section{Uniform frames and the boundary orders}\label{sec:base}
+
+Write $\F gn$ for a frame with $n$ equal groups of size $2g$ and
+$g$ points marked in each. For $n=1$ the $g$ partial classes are
+empty. We record a common induction for the two small values of $g$
+needed here. It uses just three frames on groups of twelve.
+
+\begin{lemma}\label{lem:split}
+For $n\ge22$ there is a partition of $n$ cells into groups of
+sizes $q,q,q,q,r,s$ with $q\ge5$, $2\le r\le q$ and either $s=0$
+or $2\le s\le q$. There are blocks of sizes four through six meeting
+each group at most once and covering each pair from different groups
+once.
+\end{lemma}
+\begin{proof}
+Choose $q$ with $4q+2\le n\le6q$ and either $q=9$ or
+$\gcd(q,6)=1$. For $22\le n\le66$ use $q=5,7,9,11$, whose
+intervals overlap. Above $66$ choose the largest $q\equiv\pm1
+\pmod6$ at most $\fl{(n-2)/4}$. It is at least $(n-5)/4-3$, so
+$6q\ge n$. Put $z=n-4q$. Use $(r,s)=(z,0)$ if $z\le q$,
+$(q-1,2)$ if $z=q+1$, and $(q,z-q)$ otherwise. Delete all but
+$r$ and $s$ cells in the last two columns of $\TD(6,q)$, retaining
+the truncated rows as blocks.
+\end{proof}
+
+\begin{lemma}\label{lem:uniform}
+For $g\in\{1,3\}$ put $b=6/g$. A frame $\F{g}{bn+1}$ exists for
+every $n\ge0$, with the single exception $(g,n)=(3,1)$.
+\end{lemma}
+\begin{proof}
+The exception has three groups and a nonempty class would need
+three groups outside its missing group. For $1\le n\le21$ the $41$ required frames follow from
+\cite[Theorem~1.1, Proposition~2.3 and Theorem~3.6]{DL}.
+We also verify these inputs directly. For $n=0$ use the empty
+classes. We use three further inputs $\F6j$ for $j=4,5,6$,
+checked in Section~\ref{sec:checking}.
+
+For larger $n$ apply Lemma~\ref{lem:split}. Give each cell a
+bundle of twelve points, six marked, partitioned into $b$ small groups
+of size $2g$ with $g$ marks each. Add a common small group $H$
+of the same kind. Put a frame $\F6j$ on the bundles of each block
+of size $j$. For any given cell merge like-numbered classes missing
+its bundle across its blocks. Each of these six classes partitions the
+bundles outside the cell's column, as in Lemma~\ref{lem:grid}.
+
+For each nonempty column of size $w$ take $\F{g}{bw+1}$ by
+induction on its small groups and $H$. For each cell, match the
+six merged classes with the $bg=6$ classes of this filling that
+miss a small group of its bundle. Take their unions. Merge the $g$
+classes missing $H$ by position across all columns. Pairs in different
+columns were covered on the blocks, and every other required pair
+lies in one filling. This proves the assertion.
+\end{proof}
+
+\kind{Six splits.}
+To see how the construction treats the possible exceptions in
+\cite[Theorem~3.6]{DL}, take $g=3$ in Lemma~\ref{lem:uniform}.
+Here are convenient admissible splits. We need not maximize $q$.
+The first row is the group count and $n=4q+r+s$.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$2n+1$ & 83 & 87 & 107 & 111 & 139 & 179\\
+\midrule
+$n$ & 41 & 43 & 53 & 55 & 69 & 89\\
+$q$ & 7 & 9 & 9 & 11 & 13 & 17\\
+$r$ & 7 & 7 & 9 & 11 & 13 & 17\\
+$s$ & 6 & 0 & 8 & 0 & 4 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, $41=4\cdot7+7+6$. Each nonempty column needs
+only a frame with $2w+1\le35$ groups, covered by the initial cases.
+
+\newpage
+\subsection{Two completions and the seven-point case}
+
+\begin{prop}\label{pr:base}
+The pairs in \eqref{eq:units} are attainable when $m=L$.
+Consequently every admissible $v\ge3$ has a Kirkman system.
+Also, an $\STS(7)$ occurs in some $\KTS(6m+3)$ for every $m\ge2$.
+\end{prop}
+\begin{proof}
+For $\delta=0$ take $\F1{6k+1}$. Append to the class missing
+each two-point group that group together with a single new unmarked
+point. This covers all remaining pairs, and the $6k+1$ marks are
+closed. This case is the theorem of Dukes and Lamken
+\cite[Theorem~1.1]{DL}.
+
+For $\delta=1$ put $n=2k+1$ and take $\F3n$ whenever $k\ne1$.
+Within any one group write the points as $A_j,B_j$, $j\in\ZZ_3$,
+with the $A_j$ marked. Adjoin three common unmarked points
+$\infty_i$. Append to partial class $j$ missing this group
+the three triples
+\begin{equation}\label{eq:bridge}
+              \{A_{j+i}, B_{j-i},\infty_i\},\qquad i\in\ZZ_3 .
+\end{equation}
+Use one last class containing the two layer triples in each group
+and the triple of common points. The pair map $(j,i)\mapsto(j+i,j-i)$
+is bijective. Each common point meets every group point once, and
+the last class accounts for all remaining pairs. This is the completion
+of \cite[Theorem~4.8]{DL}. The exceptional case $k=1$ uses a
+$\KTS(21)$ with nine marks \cite[Lemma~4.6]{DL}, also verified
+directly. The two completions give $m=2k$ and $m=2k+1$
+respectively.
+
+For seven marks the $20$ cases $2\le m\le21$ are finite inputs.
+For larger $m$ apply Lemma~\ref{lem:split} to $m$ cells. Replace
+each cell by six points. Use an ordinary frame on groups of six
+for each block of size $4,5,6$ and merge as in Lemma~\ref{lem:grid}.
+This gives a group of order $6w$ for each nonempty column of size $w$.
+
+By induction put on each such group and a common triple $Z$ a
+$\KTS(6w+3)$ with a Fano plane. Identify any line of the plane
+with $Z$. Match the classes other than the one containing this
+line to the frame classes missing the group. Merge the remaining
+classes after retaining just one copy of $Z$. The same pair count
+as in Lemma~\ref{lem:fill} applies, and the Fano plane in any one
+filling survives. In fact one such filling suffices.
+In the rest, any triple of a $\KTS(6w+3)$ could serve as $Z$.
+\end{proof}
+
+\kind{The nine-point set in \eqref{eq:bridge}.}
+Any one six-point group together with the common triple
+supports a $\KTS(9)$. Its four classes are induced by the
+three classes originally missing that group and the last class.
+It meets the marks in a single triple. This extra property is
+essential for the shortest intervals below.
+
+\kind{A seven-point subsystem at order 27.}
+Mark $0,\ldots,6$. Here are $28$ representatives, with class
+numbers at left and two digits per point.
+\VerbatimInput[fontsize=\footnotesize,formatcom=\color{ink},xleftmargin=3.45cm,listparameters={\setlength{\topsep}{5pt}}]{fano27.txt}
+Use all maps $z\mapsto j+e z$ on $\ZZ_3$, $e=\pm1$.
+Fix point and class zero. Act on $z$ in points $1+3b+z$ for
+$b=0,1$, in points $9+3b+z$ for $0\le b<6$, and in classes
+$1+3b+z$ for $0\le b<4$. For $e=-1$ also exchange points $7,8$
+and exchange indices $2a,2a+1$ in the second point family for
+$0\le a<3$. Take distinct images of each class--triple pair.
+The resulting $117$ triples cover all $351$ pairs.
+
+\newpage
+\section{Partial and full fillings}\label{sec:fillings}
+
+We fix $\delta$ and work under the strong induction hypothesis for
+every admissible pair with ambient parameter smaller than $m$.
+A partial filling never contains two points of $Z$ in a single triple.
+It therefore remains valid if we erase the private marks and mark
+any $t$ points of $Z$. With $s=a=0$ a partial filling consists
+of empty classes.
+
+\begin{lemma}\label{lem:partial}
+The following fillings are available.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item $\KD h s a$ if $a\le s$, $2a+\delta\le s+h<m$.
+The case $s=h=a=0$ is also allowed.
+\item $\PD 0 s a$ if $2a+\delta\le s<m$, and
+$\PD 0 s 0$ for every $s\ge0$.
+\item $\PD 1{2q}q$ for $\delta=1$ and $q\ge2$.
+\item $\PD 1 s 0$ for every $s\ge3$.
+\item $\PD h q 0$ if $q\ge5$ is odd and $h=(q-1)/2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (i) use the induction hypothesis and the last-group observation
+following Lemma~\ref{lem:fill}. If $s=h=a=0$ use the sole triple
+on three points, marking either one or all three. We allow equality
+of the marked and ambient sets in this local filling.
+
+For (ii) choose a triple meeting the marks in exactly $t$ points in
+the smaller system. When $t=1$ take a triple through a marked and
+an unmarked point. When $t=3$ take one through two marks.
+Delete the triple, leaving its three points as $Z$, and place the
+shortened class last. For $a=0$ use any Kirkman system from
+Proposition~\ref{pr:base}, marking one point or one triple as needed.
+
+For (iii) apply \eqref{eq:bridge} with $n=2q+1$ and remove the
+triples internal to the nine-point set described above. Its four
+shortened classes partition the complement. There are $12q$ private
+points with $6q$ marks and three marks in the hole.
+
+For (iv) even $s\ge4$ follows by erasing the private marks in (iii).
+Odd $s$ from $3$ to $21$ have direct certificates. For $s\ge23$
+use induction. Choose $q\ge5$ with $4q+3\le s\le6q$ and
+$q=9$ or $\gcd(q,6)=1$. Use $5,7,9$ up to $54$ and thereafter the
+largest integer coprime to six at most $\fl{(s-3)/4}$.
+This gives
+$6q\ge6((s-6)/4-3)\ge s$ in the latter range.
+Write $s=4q+r+z$ with $3\le r\le q$ and $z=0$ or $3\le z\le q$.
+Set $z=0$ up to $5q$, $z=3$ up to $5q+3$, and $z=s-5q$ above that.
+Use an ordinary frame on groups of six on each truncated row,
+then (iv) on every nonempty column. The partial version of
+Lemma~\ref{lem:fill} gives the claim.
+
+Finally, in (v) the common set has size $c=3q$. Take three groups
+of size $c$, the last being $Z$. For each $j\in\ZZ_c$ take the
+class $(x,x+j,x+2j)$ for $x\in\ZZ_c$ across the groups.
+As $c$ is odd, this covers every cross pair. Append resolutions
+inside the first two groups in parallel.
+\end{proof}
+
+\kind{A source of small holes.}
+Here is one way to make the odd inputs in (iv). Take an ordinary
+frame on $s+1$ groups of six points. Reserve the last group, adjoin
+three common points and use $\PD010$ on every other group.
+The last group and the common points together form a hole of order
+nine. Indeed the three classes missing the reserved group, together
+with the last class of the fillings, partition the private points
+four times. The other $3s$ classes partition all points, and no
+pair internal to the hole occurs. We supply the resulting fillings
+directly, so no frame existence theorem is needed.
+
+\newpage
+\subsection{Local frames}\label{sec:rows}
+
+For a cell write $A_d=(d,1)$ and $B_d=(d,0)$, so $A_d$ has
+six marks and $B_d$ has none. An exponent repeats a group.
+A zero-weight $B_0$ is omitted. For example $A_2^3B_2B_3$
+denotes five groups of orders $12,12,12,12,18$ with six marks
+in each of the first three. We use the following finite fact.
+
+\begin{lemma}\label{lem:rows}
+There is a marked frame of every type in Table~\ref{tab:rows}.
+\end{lemma}
+
+\tabcap{Local frames. Each choice in a row gives one certificate.}\label{tab:rows}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Groups & Parameter choices & Count\\
+\midrule
+$A_d^b$ & $d=1,2$ and $b=4,5,6$ & 6\\
+$A_d^b$ & $d=3,4,5$ and $b=4,5$ & 6\\
+$A_2^3 B_2 B_i$ & $i=1,2,3$ & 3\\
+$A_3^3 B_3 B_i$ & $i=0,1,2,3,4$ & 5\\
+$A_4^3 B_4 B_i$ & $i=0,2,3,4,5$ & 5\\
+$A_d^4 B_i$ & $d=2,\ i=1,2,3$ or $d=3,\ i=1,2,3,4$ & 7\\
+$A_d^4 B_i$ & $d=4,\ i=2,3,4,5$ or $d=5,\ i=4,5$ & 6\\
+$A_d^4 A_i$ & $(d,i)=(2,3),(3,2),(3,4),(4,2),(4,3)$ & 5\\
+$A_2^4 B_2 B_i$ & $i=1,2,3$ & 3\\
+$A_2^5 B_i$ & $i=1,2,3$ & 3\\
+$A_2^5 A_3$ & & 1\\
+$A_3^4 B_3 B_2,\ A_3^5 B_2$ & & 2\\
+$B_1^5 B_2$ & & 1\\
+\midrule
+Total & & 53\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+The $53$ lists in \ty{panels.json} other than the twelve uniform
+cores give the frames directly. In each list the points are consecutive
+by group, with marks first in each group. The classes are ordered
+by the group omitted. The incidence test in
+Section~\ref{sec:checking} checks all triples and all required pairs.
+\end{proof}
+
+\kind{Changing a row.}
+We may permute the groups and transfer the points by any bijections
+respecting their marks. When at most one group has marks we may
+ignore the original marking entirely. This gives, in particular, the
+unmarked frames on four through six groups of order six used above.
+
+\kind{Adding weights.}
+All sums of $n$ entries from an integer interval $[a,b]$ fill
+$[na,nb]$, by starting all entries at $a$ and distributing the
+excess. The sums from $\{0,2,3,4,5\}$ give every integer in
+$[0,5n]$ except $1$. Indeed, for $2\le s\le5n$, use
+$\cl{s/5}$ entries in $[2,5]$ and zeros elsewhere.
+
+\newpage
+\section{Intervals from weighted grids}\label{sec:mainranges}
+
+An interval in the next table is a rule in the induction. Every
+$m$ in it is attainable for the indicated $k$ under the induction
+hypothesis of Section~\ref{sec:fillings}. Empty intervals have no effect.
+Use $L=2k+\delta$, take $k\ge1$, and require a grid of the listed
+width with $q\ge4$ for five columns or $q\ge5$ for six.
+For $E$ put $\eta(q)=\fl{q/2}$ if $q$ is odd and $1$ otherwise.
+Square brackets around a condition denote its indicator.
+
+\begin{prop}\label{pr:ranges}
+All rules in Table~\ref{tab:regular} hold.
+\end{prop}
+
+\tabcap{Intervals used in the induction. Both endpoints are included.}\label{tab:regular}
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lclll@{}}
+\toprule
+Rule & Width & Range of $k$ & Lower $m$ & Upper $m$\\
+\midrule
+$T_2$ & 5 & $3q\le k\le4q$ & $9q+\delta$ & $11q+\delta$\\
+$T_3$ & 5 & $3q\le k\le4q$ & $12q$ & $16q$\\
+$T_4$ & 5 & $3q\le k\le4q$ & $16q+2$ & $21q$\\
+\midrule
+$D_2$ & 5 & $4q\le k\le5q$ & $L$ & $11q+\delta$\\
+$D_3$ & 5 & $4q\le k\le5q$ & $4q+L$ & $16q$\\
+$D_4$ & 5 & $4q\le k\le5q$ & $8q+L+2[k=4q]$ & $25q-k$\\
+$S$ & 6 & $4q\le k\le6q$ & $L$ & $13q+\delta$\\
+\midrule
+$H$ & 5 & $k\ge1$ & $8q+L$ & $11q+1$\\
+$E$ & 6 & $k\ge1$ & $5q+L$ & $7q+\eta(q)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+A column of $q$ copies of $A_d$ gives a group $(dq,q)$. For
+$d=2$ take $h=\delta$ so that $\PD{\delta}{2q}q$ is available from
+Lemma~\ref{lem:partial}(ii) or (iii). For $d=3,4$ take $h=0$ and
+use (ii), since $dq\ge2q+\delta$. In these rules the size parameter
+for each invocation of the induction hypothesis is strictly less
+than $m$, since at least three other columns have positive weight.
+
+\kind{Three full columns, $T_d$.}
+Use $q$ copies of $A_d$ in each of columns one through three.
+Column four has $r=k-3q$ copies of $A_d$ and $q-r$ copies of $B_d$.
+Make this the full filling. It has $a=r$, $s=dq$ and
+$s+h\ge 2r+\delta$. Column five is entirely unmarked. Put
+$y=m-4dq-h$ and choose its $q$ entries to be $B_i$ with sum
+of weights $y$, using
+\[
+  I_2=\{1,2,3\},\qquad I_3=\{0,1,2,3,4\},\qquad I_4=\{0,2,3,4,5\}.
+\]
+The three intervals for $y$ are $[q,3q],[0,4q],[2,5q]$,
+respectively. Every row occurs in Table~\ref{tab:rows}. Column five
+takes a partial filling by (ii) or (iv), since $y\ge q$ whenever
+$h=1$. Apply Lemmas~\ref{lem:grid} and~\ref{lem:fill}.
+
+\newpage
+\kind{Four full columns, $D_d$.}
+Use four columns of $A_d$. In the fifth, choose $r=k-4q$ marked
+cells and assign weights from the following sets.
+\[
+\begin{array}{c|c|c|c}
+ d&\text{marked}&\text{unmarked}& \text{required sum } y=m-4dq-h\\ \hline
+ 2&2,3&0,1,2,3&[2r,3q]\\
+ 3&2,3,4&0,1,2,3,4&[2r+\delta,4q]\\
+ 4&2,3,4&0,2,3,4,5&[2r+\delta+2[r=0],5q-r]
+\end{array}
+\]
+For $d=4$ and $r>0$ first allocate $\min(y,4r)$ among the marked
+cells. If the remainder is one, lower this allocation by one.
+That leaves two for the unmarked cells and still at least $2r$
+on the marked cells. For $r=0$ the lower endpoint excludes the gap
+at one. The other allocations follow directly from the interval
+sum property. Table~\ref{tab:rows} supplies every row. The full
+filling goes on the fifth column, since $y+h\ge2r+\delta$.
+
+\kind{Six columns, $S$.}
+Put $h=\delta$. If $k\le5q$ and $m\le11q+\delta$, apply $D_2$.
+For larger $m$ with $k\le5q$, put $A_2$ in the first four columns.
+Column five has $k-4q$ copies of $A_2$ and the remaining cells $B_2$.
+Use it for the full filling. The sixth column has entries $B_i$,
+$i\in[1,3]$, of total weight $m-10q-\delta\in[q,3q]$. Use an
+unmarked partial filling there. If $k>5q$, put $A_2$ in the first
+five columns. In column six use the $D_2$ allocation with
+$r=k-5q$ and $y=m-10q-\delta$. This time use the full filling on
+column six. In both cases the necessary six-group rows, including
+the possibility of a zero cell, are in Table~\ref{tab:rows}.
+
+\kind{One marked column, $H$ and $E$.}
+For $H$, use four columns of weight two and fifth-column weights
+in $[0,3]$ summing to $s=m-8q-1$. Use the $D_2$ rows with zero
+marked cells in the fifth column. After combining the rows, erase
+all marks and mark $6k$ points of the fifth group. Indeed
+$2k+\delta-1\le s\le3q$ implies $s\ge k$. Take $h=1$ and use
+Lemma~\ref{lem:partial}(iv) on the first four groups. The fifth
+gets the full filling since $s+1\ge L$.
+
+For $E$, use five columns of weight one and sixth-column weights
+in $[0,2]$, with sum $s=m-5q-h$. Again mark only the aggregate
+last group. For $m\le7q+1$ take $h=1$, so $k\le s\le2q$.
+Use (iv) on the first five groups. Otherwise $q$ is odd and we
+take $h=\fl{q/2}$. Now $2q-h<s\le2q$ and $2k\le2q+h$,
+so $k\le q+h/2<2q-h<s$ since $h=(q-1)/2<2q/3$.
+Use (v) on the first five groups. Both choices
+have $s+h=m-5q\ge L$ and give a full filling on the last group.
+\end{proof}
+
+\kind{Example at the lower bound.}
+For $(v,u)=(501,249)$ we have $(m,k,\delta)=(83,41,1)$.
+Take $S$ with $q=9$ and use its $D_2$ branch. The first four groups
+each have $108$ points, $54$ marked. In the last column use five
+$A_2$ and four zero cells, giving $60$ points with $30$ marks.
+Use $\PD1{18}9$ from $\F3{19}$ four times. The last filling is a
+$\KTS(69)$ containing an $\STS(33)$. Its three common marks bring
+the total to $249$. The same branch at $(645,321)$ and $(1077,537)$
+uses $(q,r)=(13,1)$ and $(19,13)$ respectively.
+
+\newpage
+\section{Covering the infinite ranges}\label{sec:infinite}
+
+For a positive integer $n$ let $C(n)$ be the least integer at least
+$n$ coprime to six. Then $n\le C(n)\le n+3$, and $C(n)$ is odd.
+
+\begin{prop}\label{pr:cover}
+For $k\ge1$ and $L\le m$, the induction step holds whenever
+$m\ge6k+63$ or $k\ge155$.
+\end{prop}
+\begin{proof}
+First suppose $m\ge6k+63$. With
+$q=C(\cl{(2m+1)/15})$ we have $q\ge5$ and
+\[
+           2m+1\le15q\le2m+60 .
+\]
+Thus $m\le7q+\fl{q/2}$ and
+$5q+2k+\delta\le(2m+60)/3+2k+1\le m$. Apply $E$.
+
+Now let $k\ge155$, $m\le6k+62$. Take $q=C(\fl{k/4}-3)$,
+so $k-15\le4q\le k$. Then $k\le5q$ and $9q\ge2k$.
+The intervals $S$ and $D_3$ for this $q$ overlap and cover
+$[L,16q]$.
+
+For $16q<m\le4k+66$ take
+$p=C(\max\{\cl{k/4},\cl{m/16}\})$. This gives
+\[
+  4p\ge k,\quad 16p\ge m,\qquad
+  16p\le \max\{4k+60,m+63\}.
+\]
+Since $m\le4k+66$, we have $48p\le12k+387\le16k$.
+Also $m>16q\ge4k-60$, so $3k+45\le m$ and $m\ge189$.
+Thus $12p\le\max\{3k+45,3(m+63)/4\}\le m$.
+This proves $3p\le k$ and $12p\le m$, as required by $T_3$.
+
+For $4k+66<m\le6k+62$ put
+$z=C(\max\{\cl{k/4},\cl{m/21}\})$. We have $4z\ge k$ and
+$21z\ge m$. If the first ceiling controls $z$, then
+$4z\le k+15$, so $3z\le k$ and $16z+2\le4k+62<m$.
+Otherwise $21z\le m+83\le6k+145\le7k$ and
+$16z+2\le16(m+83)/21+2\le m$. Apply $T_4$.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.0167cm,y=0.50cm, every node/.style={font=\small}]
+\draw[ruleblue] (0,0)--(765,0);
+\foreach \x/\lab in {0/310,145/455,250/560,378/688,551/861,683/993}{
+\draw[ruleblue!70] (\x,0)--(\x,6.45);
+\node[below] at (\x,0){$\lab$};}
+\foreach \y/\lo/\hi/\lab/\col in {6/0/145/S(35)/ink,5/140/250/D_3(35)/pool,
+4/206/378/T_3(43)/ink,3/348/551/T_4(41)/pool,2/476/719/T_4(49)/ink}{
+\node[anchor=east] at (-5,\y){$\lab$};
+\fill[\col] (\lo,\y-.22) rectangle (\hi,\y+.22);}
+\node[anchor=east] at (-5,1){$E$};
+\draw[earth,-{Stealth[length=2.7mm]},line width=2.2pt] (683,1)--(761,1);
+\node[right] at (766,0){$m$};
+\end{tikzpicture}
+\end{center}
+\figcap{One choice of overlapping intervals for $k=155$ and
+$\delta=0$. The numbers in parentheses are grid orders. From $993$
+onward the grid order in $E$ varies with $m$.}\label{fig:cover}
+
+\kind{The transition to the long interval.}
+The numerical choices in the proof need not use the same grid at
+consecutive orders. For instance, for $k=155$, $\delta=0$, $m=992$,
+the last case uses $z=49$. For $m=993$ the first case uses
+$q=133$, with $h=66$ and $s=262$. The full filling then has
+parameter $m'=328$ and must contain all $931$ marks. The five
+other groups take partial fillings on $6q+3q=1197$ points.
+This change of grid is what permits $k$ to stay fixed as $m$
+increases without bound.
+
+\newpage
+\section{Additional rules for small parameters}\label{sec:extra}
+
+We give all remaining rules for the finite check. The same induction
+hypothesis is in force. We take $k\ge1$ throughout.
+
+\kind{Tripling.}
+If $n\ge L$, then $m=3n+1$ is attainable. Take three copies of
+a $\KTS(6n+3)$ containing the required subsystem. Keep marks in
+only one copy. Merge their classes by position and use the cross
+classes in the proof of Lemma~\ref{lem:partial}(v), now with all
+three groups filled. Each cross triple contains at most one mark.
+
+\kind{Two more choices of column weights.}
+With a five-column grid and $k=4q+r$, $0\le r\le q$, use
+$A_5$ in four columns. In column five use $r$ copies of $A_5$,
+$j$ cells chosen from $B_4,B_5$ and $q-r-j$ zero cells, for any
+$0\le j\le q-r$. This gives the rule
+\[
+           D_5\qquad 20q+5r+4j\le m\le20q+5r+5j .
+\]
+For a six-column grid, with the same ranges for $k,r,j$, use
+$A_3$ in four columns, $r$ copies of
+$A_3$ and $j$ copies of $B_3$ in column five, and $i$ copies of
+$B_2$ in column six, with remaining cells zero. This gives
+\[
+            J\qquad m=12q+3(r+j)+2i,\qquad 0\le i\le q .
+\]
+For both rules set $h=0$ and use a full filling on column five.
+Its weight is at least $3r$ and either admits the induction hypothesis
+or is zero with no marks. The first four groups use partial fillings
+from Lemma~\ref{lem:partial}(ii), as does column six in $J$.
+All the rows occur in Table~\ref{tab:rows} up to permutation.
+
+\subsection{Scaling by three}\label{sec:scale}
+Use five columns of order $q$ from the list
+\[
+        \mathcal Q=\{4,5,7,8,9,11,12,13,14,17,23,25\}.
+\]
+In each rule below take $h\in\{0,2\}$ and set $m=24q+3y+h$.
+
+\begin{description}[leftmargin=3.1em,style=nextline]
+\item[$D_6$] For $k=4q+r$ with $0\le r\le q$, take $2r\le y\le3q$.
+Use the row allocation of $D_2$ with fifth-column weight $y$,
+then apply Lemma~\ref{lem:inflate} to the resulting frame. Its
+first four groups have parameters $(6q,q)$, the last $(3y,r)$.
+Use a full filling on the last group.
+\item[$T_6$] For $k=3q+r$ with $0\le r\le q$, take $q\le y\le3q$.
+Use the allocation of $T_2$ with fifth-column weight $y$, then
+inflate. Use the full filling on column four, now $(6q,r)$.
+Column five has parameters $(3y,0)$. When $h=2$ require
+$y\in\{5,8,14\}$.
+\end{description}
+
+\newpage
+Both full fillings meet Lemma~\ref{lem:partial}(i).
+For $h=0$ all partial fillings follow from (ii). For $h=2$ we
+need a hole of order fifteen. The required $\PD2{3y}0$ for the
+three values of $y$ are tabulated. To obtain $\PD2{6q}q$, take
+one of the twelve frames $\F6q$ in \ty{panels.json}, inflate it
+by three, and put a $\PD2{6}1$ on every group. The two versions
+of this last ingredient, with $t=1$ or $3$, are supplied in
+\ty{holes.json}. Lemma~\ref{lem:fill} with all fillings partial
+gives the result.
+
+For the three unmarked inputs, one can reserve a group of
+twelve points and adjoin three common points as in the construction
+of small holes in Section~\ref{sec:fillings}. At $y=5$ use five
+groups of eighteen points and one of twelve, erasing the marks in
+$A_3^4 B_3 B_2$. At $y=8,14$ use $\F6{13}$ and $\F6{22}$ with the
+marks erased. All groups other than the reserved one take the
+partial filling of Lemma~\ref{lem:partial}(ii).
+
+\kind{Example.}
+Take $(v,u)=(681,93)$. Then $(m,k,\delta)=(113,15,1)$.
+Apply $T_6$ with $q=4$, $r=3$, $y=5$ and $h=2$. The group
+parameters after inflation are
+\[
+ (24,4),\quad (24,4),\quad (24,4),\quad (24,3),\quad(15,0).
+\]
+The shared set has fifteen points, three marked. In the fourth
+group use a full $\KTS(159)$ with an $\STS(21)$. Each of the
+other groups omits every pair within the fifteen shared points.
+The private mark counts add to $90$.
+
+\subsection{Varying the marks in five columns}\label{sec:masks}
+Here the selected sets of marked cells in the first four columns
+need not be full. For each column let a binary mask specify those
+cells. Label cells from zero, with the least significant bit
+corresponding to cell zero. Let $a_1,\ldots,a_4,r$ be the five
+numbers of set bits, with sum $k$. We require that no grid row
+select exactly two marked cells.
+
+\begin{lemma}\label{lem:mask}
+Take $d=2,3$ or $4$, with $2a_i+\delta\le dq$ for $1\le i\le4$.
+Set $m=4dq+dr+y$. Suppose $y$ is a sum of $q-r$ members of
+$I_d$ from the proof of Proposition~\ref{pr:ranges}, and
+$dr+y\ge2r+\delta$ or $r=y=0$. Then the induction step holds
+for this $m$.
+\end{lemma}
+\begin{proof}
+The first four columns have constant weight $d$. In the fifth,
+use weight $d$ for each marked cell and use the summands of $y$
+as the other weights. A row with at most one marked cell can be
+obtained by marking a subset of one group. For three or four marked
+cells, permute the groups so the marked ones are first. All marked
+cells have weight $d$, and at most one other cell can differ in
+weight. The rows $A_d^3B_dB_i$ and $A_d^4B_i$ cover these cases,
+including $i=0$ where allowed. Five marked cells give $A_d^5$.
+Thus Table~\ref{tab:rows} suffices in all cases. Set $h=0$, take
+partial fillings on the first four groups and a full filling on
+the fifth. The stated inequalities permit all five choices.
+\end{proof}
+
+\newpage
+\kind{Grid coordinates.}
+Table~\ref{tab:masks} uses the five coordinates
+\[
+  (x,y,x+y,x+\alpha y,x+\beta y).
+\]
+For $q=5,7$ use the prime field with $(\alpha,\beta)=(2,3)$.
+For $q=4,8$ use the binary field with modulus $z^2+z+1$ or
+$z^3+z+1$, respectively, with $(\alpha,\beta)=(z,1+z)$. The
+bits of the cell number are the polynomial coefficients, constant
+term first. For $q=9$ use $z^2+1$ over $\FF_3$ and
+$(\alpha,\beta)=(2,z)$. Number $a+bz$ by $a+3b$.
+
+\tabcap{The $21$ marking patterns. The five central entries are
+decimal masks. No row selects exactly two marked cells.}\label{tab:masks}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}rr@{\qquad}rrrrr@{\qquad}r@{}}
+\toprule
+$q$& $k$ & $M_1$ & $M_2$ & $M_3$ & $M_4$ & $M_5$ & $r$\\
+\midrule
+\readrows{masks}
+\bottomrule
+\end{tabular}
+\end{center}
+
+For instance, on the four-cell grid the masks $(3,3,3,0,0)$ give
+$k=6$. Membership in $\{0,1\}$ for two among $x,y,x+y$ forces
+membership for the third, since $\{0,1\}$ is an additive subgroup.
+With $d=2$ and $\delta=0$, $y$ runs from $4$ to $12$,
+so this one pattern covers every $m$ from $36$ through $44$.
+Testing all masks on their grids visits $936$ rows.
+
+\kind{Other small grids.}
+For six columns over $\FF_8$ and $\FF_9$ append slopes $z^2$
+and $2z$ respectively. Over $\FF_{27}$ take slopes $1,2,z,2z$
+with modulus $z^3-z+1$. The five-column array of order $20$ is a
+direct product of those of orders four and five. For orders
+$12,14,15$ take four mutually orthogonal Latin squares from
+the SageMath database \cite{Sage}. These are due to McKay for order
+$12$ and supplied by Wanless for orders $14,15$. See also
+Todorov \cite{Tod}. The supplementary tables normalize the first
+row of each square. Appending the entries of the four squares to
+the row and column coordinates gives six columns.
+
+\newpage
+\section{The finite reduction}\label{sec:finite}
+
+It remains to check $1\le k\le154$, $\delta=0,1$ and
+$2k+\delta\le m\le6k+62$. The direct systems needed for this
+check are specified in Table~\ref{tab:direct}. They are supplied
+as full resolutions. The largest of them has $681$ points.
+
+\tabcap{Direct inputs. Entries are values of $m$ at the indicated $k$,
+with inclusive ranges. A dash denotes no input. All other $k$ use
+no direct inputs.}\label{tab:direct}
+\begin{center}
+\footnotesize
+\renewcommand{\arraystretch}{1.11}
+\begin{tabular}{@{}r@{\qquad}ll@{}}
+\toprule
+$k$ & $\delta=0$ & $\delta=1$\\
+\midrule
+\readrows{direct}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:finite}
+All $114\,730$ pairs of orders in the remaining region are covered.
+\end{lemma}
+\begin{proof}
+Use the following finite calculation for each $(k,\delta)$.
+Set $U=6k+62$ and start with the integer interval $[L,U]$.
+Each deletion below means set difference, so a deletion outside the
+interval has no effect.
+\begin{enumerate}[leftmargin=1.6em,itemsep=2.5pt]
+\item Delete $L$ and the entries of Table~\ref{tab:direct}.
+For $(k,\delta)=(1,0)$ delete the entire interval.
+Delete $3n+1$ for $L\le n\le\fl{U/3}$.
+\item For $4\le q\le\fl{U/5}$ admitting the stated grid, delete
+the intervals of Table~\ref{tab:regular}. Delete $D_5$ and $J$
+over the given ranges of $i,j$.
+\item For $q\in\mathcal Q$ delete the values $24q+3y+h$
+specified by $D_6$ and $T_6$. For $T_6$ one need only try
+$q=4,5,8$.
+\item For every mask row in Table~\ref{tab:masks} with this $k$,
+try $d=2,3,4$ and $0\le y\le5(q-r)$. Delete the values permitted
+by Lemma~\ref{lem:mask}.
+\end{enumerate}
+The remainder has cardinality zero in each of the $308$ runs.
+The file \ty{intervals.csv} gives an explicit cover with $3\,104$
+entries. Each entry supplies a rule, its parameters and the part of
+the interval it covers. The formal proof checks the rule itself
+and both endpoints before joining consecutive intervals.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{th:main}, sufficiency]
+Fix $\delta$ and induct strongly on $m$, proving the result
+simultaneously for all $k$ with $2k+\delta\le m$.
+When $k=0$ take a Kirkman system from Proposition~\ref{pr:base}
+and mark one point or one triple. In the latter case $m\ge1$.
+For $k\ge1$ use Proposition~\ref{pr:cover} if $k\ge155$ or
+$m\ge6k+63$. In the remaining region apply
+Lemma~\ref{lem:finite}. The direct inputs require no recursive
+assumption. Every use of tripling or of a full or partial filling
+from the induction hypothesis strictly reduces $m$.
+The resulting marked set is proper by \eqref{eq:main}.
+\end{proof}
+
+\section{Verification of the finite claims}\label{sec:checking}
+
+The input is incidence data. A successful search only proposes a
+list of triples. The proof checks that list without relying on search
+logs, random choices or claims about a solver. We give enough
+information here to implement a separate test.
+
+\kind{Incidence test.}
+Initialize one counter per unordered pair. For each class start with
+an empty set of used points. For each triple, insert its three
+points and reject any repetition, including within that triple.
+Check the labels are in range. Reject exactly two marks and increment
+the three pair counters. At the end of the class require the used
+set to be the prescribed point set. Finally require each allowed
+pair count to be one and every other count zero.
+
+\begin{itemize}[leftmargin=1.5em,itemsep=2.5pt]
+\item In a full system, each class uses all points and all distinct
+pairs are allowed. The first $u$ labels are marked.
+\item In a frame, a group of size $g$ is omitted in its own $g/2$
+classes. Allowed pairs are between different groups. Marks form an
+initial segment of each group.
+\item In a partial filling, the private points precede the common
+points. Marks come first in each part. Only pairs wholly in the
+common set are forbidden. The first $3s$ classes use all points and
+the remaining $(c-1)/2$ use only private points.
+\end{itemize}
+
+\tabcap{Incidence checks, counting each unordered pair once per input.
+The entries include ingredients whose existence was known.}\label{tab:checks}
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Inputs & Lists & Triples & Pairs\\
+\midrule
+\readrows{totals}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\kind{An independent encoding.}
+Of the $563$ direct systems, $506$ are also given by cyclic
+development. The other $57$ have literal entries in this second
+format. For example, at $(681,141)$ a permutation of order $21$
+fixes $177$ points, $15$ of them marked. The moving points form
+$24$ cycles, six of them marked. There are twelve cycles of classes
+of length $21$ and $88$ fixed classes. Developing $8\,620$
+class--triple representatives gives all $77\,180$ triples.
+The file \ty{expand\_seeds.py} expands the second encoding and
+checks every pair. The two expanded data streams agree byte for byte.
+
+\newpage
+\subsection{Checking the certificates}
+The files \ty{systems.xz}, \ty{panels.json}, \ty{holes.json} and
+\ty{base} supply the inputs of Table~\ref{tab:checks}. These are
+record counts. For example, the parameters $\F64$ and $\F65$
+also occur among the local frames. The Python and C++ checkers
+test the expanded data independently. The latter counts each pair
+in both orientations. The ten grids pass all
+$8\binom62+2\binom52=140$ two-column projection checks.
+
+The program \ty{paper\_check.py} expands the order-$27$ example
+and checks the six splits and Tables~\ref{tab:rows}--\ref{tab:specific}
+against the PDF. It repeats the deletion calculation using the
+printed masks and intervals and checks an additional four-group
+starter in \ty{frame4.txt}. The supplement details the file formats,
+construction searches and packed arithmetic.
+
+\kind{Formal statement.}
+The final statement \ty{Review.orderSpectrum} in
+\ty{Frames/Unordered.lean} uses no order on triples or classes. For
+natural numbers $v,u$ with $u>0$ its left-hand side is
+\[
+  \exists\,R,S:\quad
+  \operatorname{IsKirkman}(R)\ \land\ |S|=u\ \land\ |S|<v\
+     \land\ \operatorname{IsSubsystem}(R,S).
+\]
+Here $R$ is a set of sets of sets of points of $\{0,\ldots,v-1\}$
+and $S$ is a set of points. Every member of a class has size three,
+each class partitions the points and each distinct pair determines
+a unique class and triple. Each pair in $S$ lies in a unique triple
+of $R$ contained in $S$. The right-hand side is \eqref{eq:main}.
+
+The lemma \ty{Review.labelledSpectrum} allows a fixed nonempty $S$
+on any finite point set. The proof derives the sizes of the classes
+and their number, and proves equivalence to the indexed representation
+in \ty{Frames/Design.lean}. The indexed proof
+\ty{Frames.subsystemSpectrum} uses no external existence theorem.
+
+\kind{Checking many pairs in the kernel.}
+The check encodes incidences by integer keys. For example,
+orient an unordered pair as $(x,x+d)$ modulo $v$ with
+$1\le d\le (v-1)/2$. Its key is $1+(d-1)v+x$. The proof traces
+every nonzero output of a comparison network to an input. An exact
+kernel equality to the prescribed list of consecutive keys then
+proves coverage. Hence the proof needs no assumption about the
+sorting algorithm. It includes the bounds, marking condition and
+the count turning coverage into uniqueness.
+
+\kind{Rechecking.}
+There are $85$ supplied modules and $43$ generated from the data.
+The checker compares regenerated files with their recorded digests.
+Lean $4.37.0$ reports only propositional extensionality, classical
+choice and quotient soundness in $28$ axiom reports. Nanoda checked
+$18\,454$ exported declarations, and the proof was also replayed in
+a fresh Lean kernel. The formal theorem is independent of the search,
+the executable constructor and its running time.
+
+\newpage
+\section{Constructing an explicit resolution}\label{sec:time}
+
+\begin{prop}\label{pr:time}
+With the finite inputs fixed, a resolution for any admissible
+$(v,u)$ can be written and checked in $O(v^2)$ word operations.
+\end{prop}
+\begin{proof}
+Use a random-access machine with words of $O(\log v)$ bits large
+enough to hold indices and addresses, and with constant cost for
+arithmetic including multiplication and integer division. All finite
+lookups have bounded cost. At each node use consecutive labels for
+marked and unmarked points in each group. Store one output segment
+per class with a cursor for its next triple. A table maps local
+labels and class numbers to their destinations. Relabeling costs
+constant time per triple. A required line can be found by a scan of
+the child output. Bounded row weights give $O(q^2)$ work per grid
+of order $q$. Each row writes directly to the classes indexed by its
+cells and local class numbers.
+
+First consider the two auxiliary recursions. In
+Lemma~\ref{lem:uniform} the column sizes $w_i$ sum to $n$ and
+are each at most $n/4$, so $\sum_i w_i^2\le n^2/4$. The cost
+outside the recursive calls is $O(n^2)$, proving the same bound
+for the whole cost by induction. This also handles the boundary
+completions, the construction of unmarked Kirkman systems and
+Lemma~\ref{lem:partial}(iii). In part (iv) of that lemma, the odd
+case has the same column bound with $s$ in place of $n$. Even
+columns use (iii) at cost $O(w_i^2)$. The total is $O(s^2)$ for
+positive $s$. Part (v) costs $O(q^2)$ by direct enumeration and
+the construction of two unmarked systems.
+
+Use the choices of Proposition~\ref{pr:cover} whenever $m\ge1000$.
+This is sufficient since $6\cdot154+62=986$. For $k=0$ take the boundary construction with
+$k'=\fl{m/2}$ and $\delta'=m\bmod 2$, erase the marks and mark
+one point or one triple as required. In $E$ the only call back to the main
+construction has parameter
+\[
+                   m'=m-5q\le (m-1)/3.
+\]
+In $S,D_3,T_3,T_4$ let $m_i=s_i+h$ for every recursive filling
+needed. We may include each column separately, even if a filling
+is reused. Here $h\le1$ and there are at most six columns. Thus
+$\sum_i m_i\le m+5$. The largest parameter in $S$ is at most
+$3q+1\le 3m/8+1$. In $D_3,T_3$ it is at most $4q\le m/3$, and
+in $T_4$ at most $5q\le5m/16$, writing $q$ for the grid order in
+each case. Consequently in every case
+\[
+             \sum_i m_i^2\le (2m/5)(m+5)\le m^2/2.
+\]
+All other work at that step costs at most $Cm^2$ for a fixed $C$.
+The sum over the recursion is bounded by a geometric series.
+For $m<1000$ the decreasing rules of the sufficiency proof terminate
+in bounded time, including at the root $m=0$.
+Finally the direct check of Section~\ref{sec:checking} takes
+$O(v^2)$ time and space with arrays of pair counts.
+\end{proof}
+
+The separate file \ty{extras/Work.lean} proves the numerical
+recurrence. A nonrecursive cost of at most $Kn^2$ per node of
+positive size $n$, with the child bounds above and empty children
+charged to their parent, gives total cost at most $2Kn^2$.
+
+Writing $v(v-1)/6$ triples with fixed-width labels takes
+$\Theta(v^2\log v)$ bits, or $\Theta(v^2)$ words. The algorithm is
+therefore optimal for this output format. The analysis excludes
+search, proof checking and Python implementation overhead.
+
+\newpage
+\section{Scope and further questions}\label{sec:end}
+
+Table~\ref{tab:specific} gives the counts for six cases highlighted
+in \cite{DL}. Their triples can be reconstructed without the search
+programs.
+
+\tabcap{Three small Fano cases and three maximal cases.}\label{tab:specific}
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$v$&$u$& Classes & Triples & Pairs & Pairs inside the marks\\
+\midrule
+\readrows{specific}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\kind{Scheduling consequence.}
+In a schedule of $v$ people meeting in triples, each pair meets once.
+Theorem~\ref{th:main} permits a specified set of $u$ people to meet
+one another only in triples wholly inside the set. Each outsider then
+meets someone from the set in exactly $u$ rounds. For $(27,7)$ each
+insider spends three of the thirteen rounds with two insiders and
+the other ten with two outsiders.
+
+\kind{Constructing an example.}
+The command
+\begin{center}
+\small\verb|python3 code/build.py 681 93 --trace --export example.csv|
+\end{center}
+constructs and checks the resolution of Section~\ref{sec:scale}.
+The program \ty{verify\_csv.py} independently tests an exported
+schedule. The Python and C++ checks agree on $993$ examples,
+including all admissible pairs with $v\le255$.
+
+A JavaScript constructor also produced and checked a resolution for
+every pair of orders in Section~\ref{sec:finite}. The supplement
+\href{https://github.com/droidosergioh/kirkman-steiner-spectrum/tree/main/reader}{\ty{reader/}} records all $114\,730$ tests. The two constructors
+share data and choices. Their outputs match on all $1\,286$ common
+test cases. These tests are separate from the proof of the theorem.
+
+\kind{Two further questions.}
+An arbitrary prescribed $\STS(u)$ may restrict how its triples can
+be divided among ambient classes. Our construction chooses the
+inner design together with the resolution. Also, two admissible
+sizes at a given $v$ may come from different resolutions. Determining
+the possible collections of sizes in a single system is a separate
+problem.
+
+\newpage
+\kind{Related work.}
+The companion paper \cite[Theorem~1 and Proposition~9]{U} classifies
+uniform frames $\F gn$. We count the shared frame results once, in
+that paper. They include the six group counts in Section~\ref{sec:base}
+and the inputs $\F6j$ for $j=4,5,6$. Here we include the proof for
+$g=1,3$ and all required data to make the subsystem argument independent.
+
+\kind{Disclosure.}
+This paper was made with AI.
+
+{\small \href{https://github.com/droidosergioh/kirkman-steiner-spectrum}{Source code and verification files}.\quad \textcopyright{} 2026 Sergio Hernandez Lopez.\quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.\par}
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{4pt}
+\bibitem{CL}
+C.~J. Colbourn and A.~C.~H. Ling,
+\href{https://combinatorialpress.com/article/jcmcc/Volume\%20043/vol-043-paper\%201.pdf}{Kirkman triple systems of orders 27, 33, and 39},
+\emph{J. Combin. Math. Combin. Comput.} \textbf{43} (2002), 3--8.
+
+\bibitem{DL}
+P.~J. Dukes and E.~R. Lamken,
+\href{https://doi.org/10.1002/jcd.21844}{An update on the existence of Kirkman triple systems with Steiner triple systems as subdesigns},
+\emph{J. Combin. Des.} \textbf{30} (2022), 581--608.
+Numbering follows \href{https://arxiv.org/abs/2110.07874}{arXiv:2110.07874}.
+
+\bibitem{KO}
+J.~I. Kokkala and P.~R.~J. \"Osterg{\aa}rd,
+\href{https://doi.org/10.1016/j.disc.2020.111960}{Kirkman triple systems with subsystems},
+\emph{Discrete Math.} \textbf{343} (2020), 111960.
+
+\bibitem{RS}
+R. Rees and D.~R. Stinson,
+\href{https://cs.uwaterloo.ca/~dstinson/papers/J87.pdf}{On the existence of Kirkman triple systems containing Kirkman subsystems},
+\emph{Ars Combin.} \textbf{26} (1988), 3--16.
+
+\bibitem{Sage}
+The Sage Developers, \href{https://doc.sagemath.org/html/en/reference/combinat/sage/combinat/designs/database.html}{Database of small combinatorial designs},
+\emph{SageMath Reference Manual}. See \ty{MOLS\_12\_5},
+\ty{MOLS\_14\_4} and \ty{MOLS\_15\_4}.
+
+\bibitem{St}
+D.~R. Stinson,
+\href{https://doi.org/10.1016/0012-365X(91)90294-C}{A survey of Kirkman triple systems and related designs},
+\emph{Discrete Math.} \textbf{92} (1991), 371--393.
+
+\bibitem{Tod}
+D.~T. Todorov, \href{https://doi.org/10.1002/jcd.21298}{Four mutually orthogonal Latin squares of order 14},
+\emph{J. Combin. Des.} \textbf{20} (2012), 363--367.
+
+\bibitem{U}
+S.~Hernandez Lopez,
+\href{https://github.com/droidosergioh/marked-kirkman-frames}{\emph{Kirkman frames with a subdesign on half of each group}},
+companion preprint, December 2026.
+
+\bibitem{Wil}
+R.~M. Wilson, \href{https://ir.cwi.nl/pub/13078/13078D.pdf\#page=26}{Constructions and uses of pairwise balanced designs},
+\emph{Math. Centre Tracts} \textbf{55} (1974), 18--41.
+\end{thebibliography}
+\end{document}

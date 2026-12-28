@@ -1,0 +1,11 @@
+main
+  Uncompressed bytes 194198485 SHA-256 4ad167123a559cf7475769fd1518334fd39b5ba932fc48b28adea0f2a8ff6b2d
+  Roots 28 including Review.orderSpectrum, Review.labelledSpectrum, Frames.subsystemSpectrum
+  Axioms Classical.choice, Quot.sound, propext
+  Records 17580 | inductive groups 408 | types 408 | constructors 464 | recursors 410 | named entries 18454
+  Running con-leche-main
+  PASS con-leche accepted 17580 declarations (--verified)
+  Replacing the type of Review.orderSpectrum with False in the temporary copy
+  Running con-leche-control-main
+  PASS negative control, rejected the type of Review.orderSpectrum
+PASS proof replay

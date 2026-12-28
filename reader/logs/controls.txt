@@ -1,0 +1,9 @@
+PASS  133 intact schedules
+PASS  label outside the order
+PASS  person repeated in a round
+PASS  marked subset is not closed
+PASS  missing or unexpected partner
+PASS  schedule digest disagrees with ledger
+PASS  truncated input stream
+PASS  extra input data
+PASS  seven distinct failure modes detected

@@ -1,0 +1,10 @@
+PASS  v=3 u=1 rounds=1 triples=1 pairs=3 inner_triples=0
+PASS  v=9 u=3 rounds=4 triples=12 pairs=36 inner_triples=1
+PASS  v=501 u=249 rounds=250 triples=41750 pairs=125250 inner_triples=10292
+PASS  v=645 u=321 rounds=322 triples=69230 pairs=207690 inner_triples=17120
+PASS  v=1077 u=537 rounds=538 triples=193142 pairs=579426 inner_triples=47972
+PASS  v=681 u=93 rounds=340 triples=77180 pairs=231540 inner_triples=1426
+PASS  v=681 u=141 rounds=340 triples=77180 pairs=231540 inner_triples=3290
+PASS  v=27 u=7 rounds=13 triples=117 pairs=351 inner_triples=7
+PASS  v=27 u=7 rounds=13 triples=117 pairs=351 inner_triples=7
+PASS  exported schedules=8  relabelings=1  corruptions rejected=12

@@ -1,0 +1,30 @@
+import Frames
+
+#print axioms Frames.subsystemSpectrum
+#print axioms Frames.subsystemSufficient
+#print axioms Frames.subsystemNecessary
+#print axioms Frames.Embedding.all
+#print axioms Frames.Embedding.large
+#print axioms Frames.Embedding.far
+#print axioms Frames.Embedding.Cover.cover0
+#print axioms Frames.Embedding.Cover.cover1
+#print axioms Frames.Embedding.Weights.assemble
+#print axioms Frames.Embedding.Ready.last
+#print axioms Frames.Embedding.Piece.finish
+#print axioms Frames.Embedding.Nines.all
+#print axioms Frames.Embedding.Inputs.core25
+#print axioms Frames.Embedding.Span.mask
+#print axioms Frames.Embedding.Span.six
+#print axioms Frames.Embedding.Span.endRange
+#print axioms Frames.Packed.direct
+#print axioms Frames.Packed.verifyData
+#print axioms Frames.Bank.case_d681_141
+#print axioms Frames.maximumAll
+#print axioms Frames.fanoSpectrum
+#print axioms Frames.frameSpectrum
+#print axioms Frames.allSubsystemsAtGapOne
+#print axioms Frames.allSubsystemsAtGapThree
+#print axioms Review.formulations
+#print axioms Review.setSpectrum
+#print axioms Review.labelledSpectrum
+#print axioms Review.orderSpectrum

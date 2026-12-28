@@ -1,0 +1,6 @@
+371 orbits of triples | 296 internally admissible
+PASS  invariant STS exists without the seven-point constraint
+888030 seven-sets | 26640900 labelled planes examined
+Compatible planes by number of forced orbits [(5, 2592), (6, 26112)]
+3624 distinct requirements | 333872 exact-cover nodes
+PASS  no STS(27) with a 1^3 8^3 automorphism has an STS(7) subsystem

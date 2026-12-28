@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Kirkman schedule checker</title>
+<style>
+@STYLE@
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="sig">
+  <svg width="37" height="37" viewBox="0 0 42 42" aria-hidden="true">
+   <path d="M21 5 4 35h34zM12.5 20H29L21 35zM21 5v30M4 35l25-15M38 35 12.5 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+   <g fill="currentColor"><circle cx="21" cy="5" r="3"/><circle cx="4" cy="35" r="3"/><circle cx="38" cy="35" r="3"/><circle cx="21" cy="35" r="3"/><circle cx="12.5" cy="20" r="3"/><circle cx="29" cy="20" r="3"/><circle cx="21" cy="25" r="3"/></g>
+  </svg>
+  <div>Combinatorial designs <span class="slash">/</span> <strong>Verification</strong></div>
+ </div>
+ <span class="offline">Runs offline</span>
+</header>
+<h1>Kirkman schedule checker</h1>
+<p class="intro">Every round splits the points into triples. Each pair meets once. Whenever two marked points meet, the third must also be marked.</p>
+<noscript>This offline checker requires JavaScript. The paper's separate command-line checker works with Python.</noscript>
+<section class="setup panel" aria-label="Orders and construction">
+ <form id="orders" novalidate>
+  <div class="fields">
+   <label>Total points <i>v</i><input id="v" inputmode="numeric" value="27" autocomplete="off"></label>
+   <label>Marked points <i>u</i><input id="u" inputmode="numeric" value="7" autocomplete="off"></label>
+   <label class="example">Example<select id="example">
+    <option value="">Custom orders</option>
+    <optgroup label="Fano plane">
+      <option value="27,7" selected>27 points · 7 marked</option>
+      <option value="33,7">33 points · 7 marked</option>
+      <option value="39,7">39 points · 7 marked</option>
+    </optgroup>
+    <optgroup label="Maximum subsystem">
+      <option value="501,249">501 points · 249 marked</option>
+      <option value="645,321">645 points · 321 marked</option>
+      <option value="1077,537">1,077 points · 537 marked</option>
+    </optgroup>
+    <optgroup label="More constructions">
+      <option value="33,13">33 points · 13 marked</option>
+      <option value="681,93">681 points · 93 marked</option>
+      <option value="681,141">681 points · 141 marked</option>
+      <option value="5961,931">5,961 points · 931 marked</option>
+    </optgroup>
+    <optgroup label="Impossible orders">
+      <option value="33,19">33 points · 19 marked</option>
+      <option value="39,11">39 points · 11 marked</option>
+    </optgroup>
+   </select></label>
+   <button id="generate" class="primary" type="submit" disabled>Build and check</button>
+  </div>
+  <div class="tests" id="tests" aria-label="Existence conditions">
+   <span id="testV"><i>v</i> ≡ 3 mod 6</span>
+   <span id="testU"><i>u</i> ≡ 1 or 3 mod 6</span>
+   <span id="testSize"><i>v</i> ≥ 2<i>u</i> + 1</span>
+  </div>
+ </form>
+ <p id="decision" class="decision" role="status"></p>
+ <div class="loadline">
+  <button type="button" class="textAction" id="import" disabled>
+   <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 12V2M6 6l4-4 4 4M3 11v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
+   Check a CSV for these orders
+  </button>
+  <input type="file" id="upload" accept=".csv,text/csv,text/plain" hidden>
+  <details class="format">
+   <summary>CSV format</summary>
+   <p>Use the header <code>round,x,y,z</code> and one triple per line. Round and point labels begin at zero. Points 0 through <i>u</i> − 1 are marked. Rows may be in any order. The file stays in your browser.</p>
+  </details>
+ </div>
+</section>
+<div id="busy" class="busy" role="status" hidden><span id="work">Loading the input data…</span><progress id="progress"></progress><button id="cancel" class="quiet" type="button">Cancel</button></div>
+<p class="error" id="problem" role="alert" hidden></p>
+<section id="result" class="panel" aria-labelledby="outcome" hidden>
+ <div class="titlebar">
+  <div>
+   <div class="scope" id="scope"></div>
+   <h2 id="outcome" role="status">Schedule verified</h2>
+  </div>
+  <button class="quiet" type="button" id="download"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10m-4-4 4 4 4-4M3 13v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></svg>Save CSV</button>
+ </div>
+ <div class="stats">
+  <div><strong id="roundCount"></strong><span>Rounds</span></div>
+  <div><strong id="blockCount"></strong><span>Triples</span></div>
+  <div><strong id="pairCount"></strong><span>Pairs checked</span></div>
+  <div><strong id="insideCount"></strong><span>All-marked triples</span></div>
+ </div>
+ <div class="workspace">
+  <section class="pair">
+    <h3>Where does a pair meet?</h3>
+    <p class="hint" id="markNote"></p>
+    <form class="inline" id="find" novalidate>
+     <label>Point A<input id="a" value="0" inputmode="numeric" autocomplete="off"></label>
+     <label>Point B<input id="b" value="1" inputmode="numeric" autocomplete="off"></label>
+     <button type="submit" class="secondary">Find pair</button>
+    </form>
+    <p class="error" id="pairError" role="alert" hidden></p>
+    <div class="match" id="match" aria-live="polite">
+      <div id="meet"></div>
+      <div id="three" class="three"></div>
+      <p class="hint" id="meaning"></p>
+    </div>
+    <div class="legend"><span>Marked point</span><span>Unmarked point</span></div>
+  </section>
+  <section class="rounds" aria-label="Round inspector">
+    <div class="roundtop">
+      <h3 id="roundLabel">Round</h3>
+      <form class="step" id="roundForm" novalidate>
+        <button type="button" id="previous" class="quiet" aria-label="Previous round">−</button>
+        <input aria-label="Round number" inputmode="numeric" autocomplete="off" id="r" value="0">
+        <button type="button" id="next" class="quiet" aria-label="Next round">+</button>
+        <button type="submit" class="quiet">Go</button>
+      </form>
+    </div>
+    <p class="hint" id="roundNote" aria-live="polite"></p>
+    <p id="roundError" class="error" hidden role="alert"></p>
+    <div id="triples" class="triples"></div>
+    <div id="pages" class="pages" hidden><button type="button" class="quiet" id="back">Earlier</button><span id="pageCount"></span><button type="button" class="quiet" id="more">Later</button></div>
+  </section>
+ </div>
+ <details id="proof">
+   <summary>How this schedule was built</summary>
+   <div id="route"></div>
+ </details>
+</section>
+<section class="panel validate">
+ <div>
+  <h2>Check the finite evidence</h2>
+  <p>Reconstruct 705 input designs, check every required and omitted pair, and test the allocation rules on 114,730 order pairs. The induction for all orders is proved separately in Lean.</p>
+ </div>
+ <button class="quiet" id="audit" type="button" disabled>Run all checks</button>
+ <div id="auditState" hidden role="status"><span id="auditNote"></span><progress id="auditProgress"></progress><button type="button" class="quiet" id="stopAudit">Cancel</button></div>
+ <div id="report" hidden role="status"></div>
+</section>
+<section class="bounds">
+ <details>
+  <summary>What the answer means</summary>
+  <p>For positive <i>u</i>, some Kirkman triple system on <i>v</i> points contains a proper Steiner subsystem of order <i>u</i> exactly when all three arithmetic tests pass. Each pair of orders may use a different schedule. The smaller system need not inherit a resolution. The theorem lets us choose its design.</p>
+  <p>Why the size bound? An unmarked point meets at most one marked point in each of its (<i>v</i> − 1) / 2 rounds. Congruences follow from the number of partners and triples. The paper proves attainability by constructing bigger schedules from smaller ones.</p>
+  <p>This checker evaluates orders with up to 256 decimal digits. To limit browser memory, constructing or importing a full schedule is available through 6,003 points. The CSV for a large instance can exceed 100 MB. The source archive includes a Python constructor, a separate CSV checker and the formal proof.</p>
+ </details>
+ <details>
+  <summary>What is checked here</summary>
+  <p>The numerical checker verifies that each point appears once per round, each unordered pair appears in one triple, and no triple contains exactly two marked points. For a schedule you import, it reads your rows directly. Labels always start at zero.</p>
+  <p>The finite check also verifies frames, schedules with missing pairs, grid projections and the parameter choices in the finite part of the proof. It checks the input schedules and allocations. The set formulation is <code>Review.orderSpectrum</code> in the proof archive. The optional Reader supplement records separate construction and incidence tests of every schedule in the finite region. Neither calculation can establish publication priority.</p>
+ </details>
+</section>
+<footer><span>The Steiner subsystem spectrum of Kirkman triple systems</span><span>Preprint · 28 Dec 2026</span></footer>
+</main>
+<script id="data" type="application/json">@BANK@</script>
+<script id="engine">
+@ENGINE@
+</script>
+<script id="service">
+@SERVICE@
+</script>
+<script>
+@APP@
+</script>
+</body>
+</html>

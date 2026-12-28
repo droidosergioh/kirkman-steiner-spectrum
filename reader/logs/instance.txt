@@ -1,0 +1,11 @@
+{
+  v: 681,
+  u: 93,
+  rule: 'tri6 4 5 2',
+  rounds: 340,
+  triples: 77180,
+  pairs: 231540,
+  innerPairs: 4278,
+  digest: '62f9b8bbd20a9a00dc58fbf4f4e52e6c7da18146d7ee95aec9ab4a723c470956'
+}
+PASS 1 schedules, 231540 pairs, 77180 triples, 1 rules.

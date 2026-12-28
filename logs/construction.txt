@@ -1,0 +1,11 @@
+Checked all 114730 finite allocation choices
+Found a row for each of 190 different requests
+Checked 104 recursively built fillings
+Rejected 9 inadmissible inputs
+(1/67)  v=3 u=1
+(51/67)  v=681 u=93
+Python and C++ agree
+built  67 designs  8166351 pairs
+Total  67 designs  8166351 pairs
+direct=3 end=10 fano=4 four2=2 four3=2 four4=2 four5=2 four6=4 inter=2 mark=6 max=2 six=7 tail=4 tiny=4 tri2=2 tri3=2 tri4=3 tri6=4 trip=2
+PASS  recursive constructions

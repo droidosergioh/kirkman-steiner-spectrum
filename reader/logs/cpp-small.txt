@@ -1,0 +1,2 @@
+checked through k=1, schedules 133, pairs 3927435
+PASS k 1 to 1, schedules 133, pairs 3927435, marked pairs 3783, all partner lists and schedule digests agree.

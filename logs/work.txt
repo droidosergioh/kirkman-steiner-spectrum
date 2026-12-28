@@ -1,0 +1,22 @@
+'ResolutionWork.quadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem ResolutionWork.quadratic (f : Nat → Nat) (K : Nat)
+  (step :
+    (forall (n : Nat),
+    LT.lt (OfNat.ofNat 0) n → Exists
+      (fun (ys : List Nat) =>
+      And (forall (y : Nat), Membership.mem ys y → LT.lt (OfNat.ofNat 0) y)
+        (And (Or (ResolutionWork.Large n ys) (ResolutionWork.Auxiliary n ys))
+          (LE.le (f n) (HAdd.hAdd (HMul.hMul K (HMul.hMul n n)) (List.sum (List.map f ys)))))))) (n : Nat)
+  (p : LT.lt (OfNat.ofNat 0) n) :
+  LE.le (f n) (HMul.hMul (HMul.hMul (OfNat.ofNat 2) K) (HMul.hMul n n)) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+Checked 1940 declarations with no errors
+replaying Work with --fresh
+PASS  abstract work recurrence

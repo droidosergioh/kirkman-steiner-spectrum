@@ -1,0 +1,301 @@
+Lean (version 4.37.0, x86_64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Rows 53 1187930
+Cores 12 1027825
+Holes 15 616596
+Arrays 10 56109
+Masks 21 5025
+Systems01 121 3066137
+Systems02 56 2989530
+Systems03 44 3053073
+Systems04 37 3008793
+Systems05 33 3004282
+Systems06 30 3011377
+Systems07 27 2950895
+Systems08 25 2967986
+Systems09 24 3070535
+Systems10 22 2978693
+Systems11 21 3018137
+Systems12 20 3029907
+Systems13 17 3006736
+Systems14 12 2798024
+Systems15 12 2936978
+Systems16 11 2821306
+Systems17 11 2939261
+Systems18 10 2827242
+Systems19 6 3004163
+Systems20 5 2544902
+Systems21 4 2584833
+Systems22 3 2640913
+Systems23 3 2680655
+Systems24 3 2801736
+Systems25 3 2842600
+Systems26 2 2725720
+Systems27 1 1510220
+Window000 342 43338
+Window001 320 48656
+Window002 322 55818
+Window003 320 57917
+Window004 202 40217
+Window100 322 40452
+Window101 324 47606
+Window102 321 55313
+Window103 323 56971
+Window104 308 60471
+Cover
+PASS  43 generated Lean source hashes
+01/128  Frames.Design
+02/128  Frames.Starter
+03/128  Frames.Plan
+04/128  Frames.Pairs
+05/128  Frames.Conclusion
+06/128  Frames.Cyclic
+07/128  Frames.TableBits
+08/128  Frames.Tabulation
+09/128  Frames.Tile
+10/128  Frames.Master
+11/128  Frames.Patch
+12/128  Frames.Assembly
+13/128  Frames.Grid
+14/128  Frames.Cert
+15/128  Frames.FromStarter
+16/128  Frames.Basis
+17/128  Frames.Truncate
+18/128  Frames.Induction
+19/128  Frames.Exact
+20/128  Frames.Rectangular
+21/128  Frames.Fill
+22/128  Frames.Small
+23/128  Frames.Order21
+24/128  Frames.Universal
+25/128  Frames.Maximum
+26/128  Frames.Cut
+27/128  Frames.Restore
+28/128  Frames.FanUnion
+29/128  Frames.Tiles
+30/128  Frames.FanoCases
+31/128  Frames.FanoMid
+32/128  Frames.FanoHigh
+33/128  Frames.FanoUniversal
+34/128  Frames.Spectra
+35/128  Frames.OneBasis
+36/128  Frames.OneFill
+37/128  Frames.Full
+38/128  Frames.Necessary
+39/128  Frames.BlockSort
+40/128  Frames.Digits
+41/128  Frames.Trace
+42/128  Frames.Words
+43/128  Frames.Incidence
+44/128  Frames.Arc
+45/128  Frames.Slice
+46/128  Frames.Direct
+47/128  Frames.Systems01
+48/128  Frames.Systems02
+49/128  Frames.Systems03
+50/128  Frames.Systems04
+51/128  Frames.Systems05
+52/128  Frames.Systems06
+53/128  Frames.Systems07
+54/128  Frames.Systems08
+55/128  Frames.Systems09
+56/128  Frames.Systems10
+57/128  Frames.Systems11
+58/128  Frames.Systems12
+59/128  Frames.Systems13
+60/128  Frames.Systems14
+61/128  Frames.Systems15
+62/128  Frames.Systems16
+63/128  Frames.Systems17
+64/128  Frames.Systems18
+65/128  Frames.Systems19
+66/128  Frames.Systems21
+67/128  Frames.Naming
+68/128  Frames.Parts
+69/128  Frames.Panels
+70/128  Frames.Weights
+71/128  Frames.Columns
+72/128  Frames.JoinParts
+73/128  Frames.Separation
+74/128  Frames.Scale
+75/128  Frames.Spread
+76/128  Frames.Allocate
+77/128  Frames.RectKeys
+78/128  Frames.Bands
+79/128  Frames.CheckPatch
+80/128  Frames.CertPanel
+81/128  Frames.CertPiece
+82/128  Frames.Rows
+83/128  Frames.Four
+84/128  Frames.Six
+85/128  Frames.Slots
+86/128  Frames.Pure
+87/128  Frames.Erase
+88/128  Frames.Reserve
+89/128  Frames.Holes
+90/128  Frames.Nines
+91/128  Frames.CompletePart
+92/128  Frames.Triple
+93/128  Frames.Peel
+94/128  Frames.Intervals
+95/128  Frames.Lower
+96/128  Frames.Three
+97/128  Frames.Middle
+98/128  Frames.Tail
+99/128  Frames.Outer
+100/128  Frames.Cores
+101/128  Frames.High
+102/128  Frames.Flex
+103/128  Frames.Pattern
+104/128  Frames.MaskRange
+105/128  Frames.Arrays
+106/128  Frames.Masks
+107/128  Frames.Windows
+108/128  Frames.Window000
+109/128  Frames.Systems20
+110/128  Frames.Systems22
+111/128  Frames.Systems23
+112/128  Frames.Systems24
+113/128  Frames.Systems25
+114/128  Frames.Systems26
+115/128  Frames.Window001
+116/128  Frames.Window002
+117/128  Frames.Window003
+118/128  Frames.Window004
+119/128  Frames.Window100
+120/128  Frames.Systems27
+121/128  Frames.Window101
+122/128  Frames.Window102
+123/128  Frames.Window103
+124/128  Frames.Window104
+125/128  Frames.Cover
+126/128  Frames.Embedding
+127/128  Frames.Unordered
+128/128  Frames
+'Frames.subsystemSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.subsystemSufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.subsystemNecessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Cover.cover0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Cover.cover1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Weights.assemble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Ready.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Piece.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Nines.all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Inputs.core25' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Span.mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Span.six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Embedding.Span.endRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Packed.direct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Packed.verifyData' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.Bank.case_d681_141' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.maximumAll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.fanoSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.frameSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allSubsystemsAtGapOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Frames.allSubsystemsAtGapThree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.formulations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.setSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.labelledSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.orderSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking exported declarations with Nanoda
+nanoda_bin 0.4.31
+theorem Frames.subsystemSpectrum (v u : Nat) (p : LT.lt (OfNat.ofNat 0) u) :
+  Iff (Frames.ExistsKTS v u)
+    (And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v))) :=
+  _
+
+theorem Frames.subsystemSufficient :
+  forall {v u : Nat},
+  And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v)) →
+  Frames.ExistsKTS v u :=
+  _
+
+theorem Frames.subsystemNecessary :
+  forall {v u : Nat},
+  LT.lt (OfNat.ofNat 0) u → Frames.ExistsKTS v u → And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+    (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+      (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v)) :=
+  _
+
+theorem Frames.Embedding.all (δ m k : Nat) (d : LE.le δ (OfNat.ofNat 1))
+  (lo : LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) k) δ) m) :
+  Frames.Embedding.Goal k δ m :=
+  _
+
+theorem Frames.Embedding.Cover.cover0 : Frames.Embedding.Window (OfNat.ofNat 0) (OfNat.ofNat 1) (OfNat.ofNat 154) := _
+
+theorem Frames.Embedding.Cover.cover1 : Frames.Embedding.Window (OfNat.ofNat 1) (OfNat.ofNat 1) (OfNat.ofNat 154) := _
+
+theorem Frames.Bank.case_d681_141 : Frames.ExistsKTS (OfNat.ofNat 681) (OfNat.ofNat 141) := _
+
+theorem Frames.maximumAll (v : Nat) (lo : LE.le (OfNat.ofNat 9) v)
+  (ok : Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3)) :
+  And (Frames.ExistsKTS v (Frames.largest v)) (forall (u : Nat), Frames.ExistsKTS v u → LE.le u (Frames.largest v)) :=
+  _
+
+theorem Frames.fanoSpectrum (v : Nat) :
+  Iff (Frames.ExistsKTS v (OfNat.ofNat 7))
+    (And (LE.le (OfNat.ofNat 15) v) (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))) :=
+  _
+
+theorem Review.formulations :
+  forall {X : Type 0} [inst._@.Frames.Unordered.3066878287._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → LT.lt (Finset.card S) (Fintype.card X) → Iff
+    (Exists (fun (R : Review.Family X) => And (Review.IsKirkman R) (Review.IsSubsystem R S)))
+    (Frames.ExistsKTS (Fintype.card X) (Finset.card S)) :=
+  _
+
+theorem Review.setSpectrum :
+  forall {X : Type 0} [inst._@.Frames.Unordered.881605801._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → LT.lt (Finset.card S) (Fintype.card X) → Iff
+    (Exists (fun (R : Finset (Finset (Finset X))) => And (Review.IsKirkman R) (Review.IsSubsystem R S)))
+    (And (Eq (HMod.hMod (Fintype.card X) (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And
+        (Or (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 1))
+          (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card S)) (OfNat.ofNat 1)) (Fintype.card X)))) :=
+  _
+
+theorem Review.labelledSpectrum :
+  forall {X : Type 0} [inst._@.Frames.Unordered.2637804762._hygCtx._hyg.3 : Fintype X] (S : Finset X),
+  Finset.Nonempty S → Iff
+    (Exists
+      (fun (R : Finset (Finset (Finset X))) =>
+      And (Review.IsKirkman R) (And (LT.lt (Finset.card S) (Fintype.card X)) (Review.IsSubsystem R S))))
+    (And (Eq (HMod.hMod (Fintype.card X) (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And
+        (Or (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 1))
+          (Eq (HMod.hMod (Finset.card S) (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) (Finset.card S)) (OfNat.ofNat 1)) (Fintype.card X)))) :=
+  _
+
+theorem Review.orderSpectrum (v u : Nat) (pos : LT.lt (OfNat.ofNat 0) u) :
+  Iff
+    (Exists
+      (fun (R : Finset (Finset (Finset (Fin v)))) =>
+      Exists
+        (fun (S : Finset (Fin v)) =>
+        And (Review.IsKirkman R)
+          (And (Eq (Finset.card S) u) (And (LT.lt (Finset.card S) v) (Review.IsSubsystem R S))))))
+    (And (Eq (HMod.hMod v (OfNat.ofNat 6)) (OfNat.ofNat 3))
+      (And (Or (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 1)) (Eq (HMod.hMod u (OfNat.ofNat 6)) (OfNat.ofNat 3)))
+        (LE.le (HAdd.hAdd (HMul.hMul (OfNat.ofNat 2) u) (OfNat.ofNat 1)) v))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+Checked 18454 declarations with no errors
+
+Replaying all imports in an empty Lean kernel environment
+replaying Frames with --fresh
+PASS  128 modules and 28 axiom reports

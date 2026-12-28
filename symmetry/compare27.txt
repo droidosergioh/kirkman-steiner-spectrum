@@ -1,0 +1,4 @@
+Song, Section 3 | 351 pairs | 888,030 subsets | 0 Fano subsystems
+Causa et al., Section 4 | 351 pairs | 888,030 subsets | 0 Fano subsystems
+Accompanying schedule | 351 pairs | 888,030 subsets | 1 Fano subsystems
+PASS  points 0 through 6 are closed in the accompanying schedule

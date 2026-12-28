@@ -1,0 +1,12 @@
+Direct totals rounds=50768 triples=3903784 pairs=11711352 inner_pairs=759351
+Negative tests  6 corrupt inputs rejected
+Python and C++ agree
+direct  563 designs  11711352 pairs
+frame  65 designs  332028 pairs
+hole  15 designs  93537 pairs
+Total  643 designs  12136917 pairs
+Arrays  10 orders  1929 rows  140 projections
+Masks  21 patterns  936 row tests
+Cover  308 windows  3104 intervals  114730 admissible pairs of orders
+direct=563 end=408 fano=1 four2=8 four3=113 four4=32 four5=8 four6=350 inter=10 mark=103 max=29 six=270 tail=38 tri2=51 tri3=400 tri4=498 tri6=12 trip=210
+PASS  finite inputs and coverage indices

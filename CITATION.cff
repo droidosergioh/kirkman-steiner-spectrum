@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint and identify the version you used."
+title: "The Steiner subsystem spectrum of Kirkman triple systems"
+authors:
+  - family-names: "Hernandez Lopez"
+    given-names: "Sergio"
+type: software
+version: "1.0"
+date-released: "2026-12-28"
+repository-code: "https://github.com/droidosergioh/kirkman-steiner-spectrum"
+license: [MIT, CC-BY-4.0, GPL-2.0-or-later]
+keywords:
+  - Steiner triple systems
+  - Kirkman triple systems
+  - subsystems
+  - resolvable designs
+  - Lean 4
+preferred-citation:
+  type: article
+  title: "The Steiner subsystem spectrum of Kirkman triple systems"
+  authors:
+    - family-names: "Hernandez Lopez"
+      given-names: "Sergio"
+  url: "https://github.com/droidosergioh/kirkman-steiner-spectrum/blob/main/paper/main.pdf"
+  year: 2026
+  date-published: "2026-12-28"

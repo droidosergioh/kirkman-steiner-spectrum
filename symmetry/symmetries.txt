@@ -1,0 +1,21 @@
+v = 27 | pairs 351 | Fano subsystems 1
+  Generators (0, 1, 7) | injective images 17550
+  Automorphisms of underlying triples 6 | preserving the resolution 6
+  Cycle structure 1^27 | count 1
+  Cycle structure 1^3 2^12 | count 3
+  Cycle structure 1^3 3^8 | count 2
+  Automorphisms with cycle structure 1^3 8^3 0
+v = 33 | pairs 528 | Fano subsystems 1
+  Generators (0, 1, 7) | injective images 32736
+  Automorphisms of underlying triples 6 | preserving the resolution 6
+  Cycle structure 1^33 | count 1
+  Cycle structure 1^3 2^15 | count 3
+  Cycle structure 1^3 3^10 | count 2
+  Automorphisms with cycle structure 1^3 10^3 0
+v = 39 | pairs 741 | Fano subsystems 1
+  Generators (0, 1, 7) | injective images 54834
+  Automorphisms of underlying triples 6 | preserving the resolution 6
+  Cycle structure 1^39 | count 1
+  Cycle structure 1^3 2^18 | count 3
+  Cycle structure 1^3 3^12 | count 2
+  Automorphisms with cycle structure 1^3 12^3 0

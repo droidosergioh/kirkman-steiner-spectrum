@@ -1,0 +1,160 @@
+C++20 replay of the full schedule ledger in contiguous ranges. Each range starts fresh.
+SHA-256 49d48a05dc1e6a2c76e95d4c8f4d462893bc2f7f6ee1ea14755ae1e98baf19ba  tool/engine.js
+SHA-256 93e76d85ab5319a88618752593d20220017b8722917e67b0fb97eb65c335874e  test/feed.js
+SHA-256 da55044ebb7f0afab4eeee2f0a816e16f6f9abc758ce36cde7ad4d5a29e2f88c  test/replay.cpp
+SHA-256 8fa64a44d730c35feea6671dbd3fa050c624fdfadb8afb5acd897cda355440ea  bank.json
+SHA-256 5972bd9cce2675c0b2d506a675b5f761a23b161c5d1167f66052abdd5ab6ca3a  results/orders.csv
+
+checked through k=10, schedules 1690, pairs 115829520
+checked through k=20, schedules 4180, pairs 583239240
+checked through k=30, schedules 7470, pairs 1797317160
+checked through k=40, schedules 11560, pairs 4302911280
+checked through k=50, schedules 16450, pairs 8794629600
+checked through k=58, schedules 20938, pairs 14380397040
+PASS k 1 to 58, schedules 20938, pairs 14380397040, marked pairs 578453691, all partner lists and schedule digests agree.
+checked through k=60, schedules 1202, pairs 1736443080
+checked through k=70, schedules 7692, pairs 12883273800
+checked through k=71, schedules 8385, pairs 14251053375
+PASS k 59 to 71, schedules 8385, pairs 14251053375, marked pairs 648125127, all partner lists and schedule digests agree.
+checked through k=80, schedules 6597, pairs 14747559345
+PASS k 72 to 80, schedules 6597, pairs 14747559345, marked pairs 692504262, all partner lists and schedule digests agree.
+checked through k=81, schedules 773, pairs 1933309995
+PASS k 81 to 81, schedules 773, pairs 1933309995, marked pairs 91853943, all partner lists and schedule digests agree.
+checked through k=82, schedules 781, pairs 1997184021
+PASS k 82 to 82, schedules 781, pairs 1997184021, marked pairs 95103048, all partner lists and schedule digests agree.
+checked through k=83, schedules 789, pairs 2062449039
+PASS k 83 to 83, schedules 789, pairs 2062449039, marked pairs 98427645, all partner lists and schedule digests agree.
+checked through k=84, schedules 797, pairs 2129120025
+PASS k 84 to 84, schedules 797, pairs 2129120025, marked pairs 101828598, all partner lists and schedule digests agree.
+checked through k=85, schedules 805, pairs 2197211955
+PASS k 85 to 85, schedules 805, pairs 2197211955, marked pairs 105306771, all partner lists and schedule digests agree.
+checked through k=86, schedules 813, pairs 2266739805
+PASS k 86 to 86, schedules 813, pairs 2266739805, marked pairs 108863028, all partner lists and schedule digests agree.
+checked through k=87, schedules 821, pairs 2337718551
+PASS k 87 to 87, schedules 821, pairs 2337718551, marked pairs 112498233, all partner lists and schedule digests agree.
+checked through k=88, schedules 829, pairs 2410163169
+PASS k 88 to 88, schedules 829, pairs 2410163169, marked pairs 116213250, all partner lists and schedule digests agree.
+checked through k=89, schedules 837, pairs 2484088635
+PASS k 89 to 89, schedules 837, pairs 2484088635, marked pairs 120008943, all partner lists and schedule digests agree.
+checked through k=90, schedules 845, pairs 2559509925
+PASS k 90 to 90, schedules 845, pairs 2559509925, marked pairs 123886176, all partner lists and schedule digests agree.
+checked through k=91, schedules 853, pairs 2636442015
+PASS k 91 to 91, schedules 853, pairs 2636442015, marked pairs 127845813, all partner lists and schedule digests agree.
+checked through k=92, schedules 861, pairs 2714899881
+PASS k 92 to 92, schedules 861, pairs 2714899881, marked pairs 131888718, all partner lists and schedule digests agree.
+checked through k=93, schedules 869, pairs 2794898499
+PASS k 93 to 93, schedules 869, pairs 2794898499, marked pairs 136015755, all partner lists and schedule digests agree.
+checked through k=94, schedules 877, pairs 2876452845
+PASS k 94 to 94, schedules 877, pairs 2876452845, marked pairs 140227788, all partner lists and schedule digests agree.
+checked through k=95, schedules 885, pairs 2959577895
+PASS k 95 to 95, schedules 885, pairs 2959577895, marked pairs 144525681, all partner lists and schedule digests agree.
+checked through k=96, schedules 893, pairs 3044288625
+PASS k 96 to 96, schedules 893, pairs 3044288625, marked pairs 148910298, all partner lists and schedule digests agree.
+checked through k=97, schedules 901, pairs 3130600011
+PASS k 97 to 97, schedules 901, pairs 3130600011, marked pairs 153382503, all partner lists and schedule digests agree.
+checked through k=98, schedules 909, pairs 3218527029
+PASS k 98 to 98, schedules 909, pairs 3218527029, marked pairs 157943160, all partner lists and schedule digests agree.
+checked through k=99, schedules 917, pairs 3308084655
+PASS k 99 to 99, schedules 917, pairs 3308084655, marked pairs 162593133, all partner lists and schedule digests agree.
+checked through k=100, schedules 925, pairs 3399287865
+PASS k 100 to 100, schedules 925, pairs 3399287865, marked pairs 167333286, all partner lists and schedule digests agree.
+checked through k=101, schedules 933, pairs 3492151635
+PASS k 101 to 101, schedules 933, pairs 3492151635, marked pairs 172164483, all partner lists and schedule digests agree.
+checked through k=102, schedules 941, pairs 3586690941
+PASS k 102 to 102, schedules 941, pairs 3586690941, marked pairs 177087588, all partner lists and schedule digests agree.
+checked through k=103, schedules 949, pairs 3682920759
+PASS k 103 to 103, schedules 949, pairs 3682920759, marked pairs 182103465, all partner lists and schedule digests agree.
+checked through k=104, schedules 957, pairs 3780856065
+PASS k 104 to 104, schedules 957, pairs 3780856065, marked pairs 187212978, all partner lists and schedule digests agree.
+checked through k=105, schedules 965, pairs 3880511835
+PASS k 105 to 105, schedules 965, pairs 3880511835, marked pairs 192416991, all partner lists and schedule digests agree.
+checked through k=106, schedules 973, pairs 3981903045
+PASS k 106 to 106, schedules 973, pairs 3981903045, marked pairs 197716368, all partner lists and schedule digests agree.
+checked through k=107, schedules 981, pairs 4085044671
+PASS k 107 to 107, schedules 981, pairs 4085044671, marked pairs 203111973, all partner lists and schedule digests agree.
+checked through k=108, schedules 989, pairs 4189951689
+PASS k 108 to 108, schedules 989, pairs 4189951689, marked pairs 208604670, all partner lists and schedule digests agree.
+checked through k=109, schedules 997, pairs 4296639075
+PASS k 109 to 109, schedules 997, pairs 4296639075, marked pairs 214195323, all partner lists and schedule digests agree.
+checked through k=110, schedules 1005, pairs 4405121805
+PASS k 110 to 110, schedules 1005, pairs 4405121805, marked pairs 219884796, all partner lists and schedule digests agree.
+checked through k=111, schedules 1013, pairs 4515414855
+PASS k 111 to 111, schedules 1013, pairs 4515414855, marked pairs 225673953, all partner lists and schedule digests agree.
+checked through k=112, schedules 1021, pairs 4627533201
+PASS k 112 to 112, schedules 1021, pairs 4627533201, marked pairs 231563658, all partner lists and schedule digests agree.
+checked through k=113, schedules 1029, pairs 4741491819
+PASS k 113 to 113, schedules 1029, pairs 4741491819, marked pairs 237554775, all partner lists and schedule digests agree.
+checked through k=114, schedules 1037, pairs 4857305685
+PASS k 114 to 114, schedules 1037, pairs 4857305685, marked pairs 243648168, all partner lists and schedule digests agree.
+checked through k=115, schedules 1045, pairs 4974989775
+PASS k 115 to 115, schedules 1045, pairs 4974989775, marked pairs 249844701, all partner lists and schedule digests agree.
+checked through k=116, schedules 1053, pairs 5094559065
+PASS k 116 to 116, schedules 1053, pairs 5094559065, marked pairs 256145238, all partner lists and schedule digests agree.
+checked through k=117, schedules 1061, pairs 5216028531
+PASS k 117 to 117, schedules 1061, pairs 5216028531, marked pairs 262550643, all partner lists and schedule digests agree.
+checked through k=118, schedules 1069, pairs 5339413149
+PASS k 118 to 118, schedules 1069, pairs 5339413149, marked pairs 269061780, all partner lists and schedule digests agree.
+checked through k=119, schedules 1077, pairs 5464727895
+PASS k 119 to 119, schedules 1077, pairs 5464727895, marked pairs 275679513, all partner lists and schedule digests agree.
+checked through k=120, schedules 1085, pairs 5591987745
+PASS k 120 to 120, schedules 1085, pairs 5591987745, marked pairs 282404706, all partner lists and schedule digests agree.
+checked through k=122, schedules 2194, pairs 11573610336
+PASS k 121 to 122, schedules 2194, pairs 11573610336, marked pairs 585419151, all partner lists and schedule digests agree.
+checked through k=124, schedules 2226, pairs 12106365384
+PASS k 123 to 124, schedules 2226, pairs 12106365384, marked pairs 613631043, all partner lists and schedule digests agree.
+checked through k=126, schedules 2258, pairs 12655220400
+PASS k 125 to 126, schedules 2258, pairs 12655220400, marked pairs 642733719, all partner lists and schedule digests agree.
+checked through k=128, schedules 2290, pairs 13220415000
+PASS k 127 to 128, schedules 2290, pairs 13220415000, marked pairs 672741003, all partner lists and schedule digests agree.
+checked through k=130, schedules 2322, pairs 13802188800
+PASS k 129 to 130, schedules 2322, pairs 13802188800, marked pairs 703666719, all partner lists and schedule digests agree.
+checked through k=131, schedules 1173, pairs 7124506095
+PASS k 131 to 131, schedules 1173, pairs 7124506095, marked pairs 363721293, all partner lists and schedule digests agree.
+checked through k=132, schedules 1181, pairs 7276275321
+PASS k 132 to 132, schedules 1181, pairs 7276275321, marked pairs 371803398, all partner lists and schedule digests agree.
+checked through k=133, schedules 1189, pairs 7430184339
+PASS k 133 to 133, schedules 1189, pairs 7430184339, marked pairs 380004195, all partner lists and schedule digests agree.
+checked through k=134, schedules 1197, pairs 7586248125
+PASS k 134 to 134, schedules 1197, pairs 7586248125, marked pairs 388324548, all partner lists and schedule digests agree.
+checked through k=135, schedules 1205, pairs 7744481655
+PASS k 135 to 135, schedules 1205, pairs 7744481655, marked pairs 396765321, all partner lists and schedule digests agree.
+checked through k=136, schedules 1213, pairs 7904899905
+PASS k 136 to 136, schedules 1213, pairs 7904899905, marked pairs 405327378, all partner lists and schedule digests agree.
+checked through k=137, schedules 1221, pairs 8067517851
+PASS k 137 to 137, schedules 1221, pairs 8067517851, marked pairs 414011583, all partner lists and schedule digests agree.
+checked through k=138, schedules 1229, pairs 8232350469
+PASS k 138 to 138, schedules 1229, pairs 8232350469, marked pairs 422818800, all partner lists and schedule digests agree.
+checked through k=139, schedules 1237, pairs 8399412735
+PASS k 139 to 139, schedules 1237, pairs 8399412735, marked pairs 431749893, all partner lists and schedule digests agree.
+checked through k=140, schedules 1245, pairs 8568719625
+PASS k 140 to 140, schedules 1245, pairs 8568719625, marked pairs 440805726, all partner lists and schedule digests agree.
+checked through k=141, schedules 1253, pairs 8740286115
+PASS k 141 to 141, schedules 1253, pairs 8740286115, marked pairs 449987163, all partner lists and schedule digests agree.
+checked through k=142, schedules 1261, pairs 8914127181
+PASS k 142 to 142, schedules 1261, pairs 8914127181, marked pairs 459295068, all partner lists and schedule digests agree.
+checked through k=143, schedules 1269, pairs 9090257799
+PASS k 143 to 143, schedules 1269, pairs 9090257799, marked pairs 468730305, all partner lists and schedule digests agree.
+checked through k=144, schedules 1277, pairs 9268692945
+PASS k 144 to 144, schedules 1277, pairs 9268692945, marked pairs 478293738, all partner lists and schedule digests agree.
+checked through k=145, schedules 1285, pairs 9449447595
+PASS k 145 to 145, schedules 1285, pairs 9449447595, marked pairs 487986231, all partner lists and schedule digests agree.
+checked through k=146, schedules 1293, pairs 9632536725
+PASS k 146 to 146, schedules 1293, pairs 9632536725, marked pairs 497808648, all partner lists and schedule digests agree.
+checked through k=147, schedules 1301, pairs 9817975311
+PASS k 147 to 147, schedules 1301, pairs 9817975311, marked pairs 507761853, all partner lists and schedule digests agree.
+checked through k=148, schedules 1309, pairs 10005778329
+PASS k 148 to 148, schedules 1309, pairs 10005778329, marked pairs 517846710, all partner lists and schedule digests agree.
+checked through k=149, schedules 1317, pairs 10195960755
+PASS k 149 to 149, schedules 1317, pairs 10195960755, marked pairs 528064083, all partner lists and schedule digests agree.
+checked through k=150, schedules 1325, pairs 10388537565
+PASS k 150 to 150, schedules 1325, pairs 10388537565, marked pairs 538414836, all partner lists and schedule digests agree.
+checked through k=151, schedules 1333, pairs 10583523735
+PASS k 151 to 151, schedules 1333, pairs 10583523735, marked pairs 548899833, all partner lists and schedule digests agree.
+checked through k=152, schedules 1341, pairs 10780934241
+PASS k 152 to 152, schedules 1341, pairs 10780934241, marked pairs 559519938, all partner lists and schedule digests agree.
+checked through k=153, schedules 1349, pairs 10980784059
+PASS k 153 to 153, schedules 1349, pairs 10980784059, marked pairs 570276015, all partner lists and schedule digests agree.
+checked through k=154, schedules 1357, pairs 11183088165
+PASS k 154 to 154, schedules 1357, pairs 11183088165, marked pairs 581168928, all partner lists and schedule digests agree.
+
+PASS k 1 to 154, schedules 114730, pairs 466369134000, marked pairs 23379941739. Every digest matched.

@@ -1,0 +1,30 @@
+{
+  "use_stdin": true,
+  "num_threads": 1,
+  "stack_size_bytes": 134217728,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "pp_declars": [
+    "Frames.subsystemSpectrum",
+    "Frames.subsystemSufficient",
+    "Frames.subsystemNecessary",
+    "Frames.Embedding.all",
+    "Frames.Embedding.Cover.cover0",
+    "Frames.Embedding.Cover.cover1",
+    "Frames.Bank.case_d681_141",
+    "Frames.maximumAll",
+    "Frames.fanoSpectrum",
+    "Review.formulations",
+    "Review.setSpectrum",
+    "Review.labelledSpectrum",
+    "Review.orderSpectrum"
+  ],
+  "pp_to_stdout": true,
+  "print_success_message": true
+}

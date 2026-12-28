@@ -1,0 +1,12 @@
+pdftotext -layout  pages=20
+PASS  four-group frame from supplementary file  classes=24  pairs=864
+PASS  six printed splits for g=3
+PASS  order 27 with seven marks from PDF  classes=13  pairs=351
+PASS  Table 1  frames=53  separate uniform cores=12
+PASS  Table 2  interval rules=9
+PASS  Table 3  rows=21  Table 4  rows=16  direct systems=563
+PASS  masks=21  rows=936  rows_with_two_marks=0
+PASS  intervals=308  pairs_of_orders=114730  via_rules=114167  direct=563  uncovered=0
+PASS  Table 5  lists=705  triples=4229327  pairs=12687981
+PASS  Table 6  examples=6
+PASS  printed command

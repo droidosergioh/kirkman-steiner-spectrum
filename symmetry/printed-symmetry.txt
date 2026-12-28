@@ -1,0 +1,2 @@
+PASS  order 33 | 45 moving pair orbits | 176 triples | 528 pairs | 7 printed lines
+PASS  order 39 | 54 moving pair orbits | 247 triples | 741 pairs | 7 printed lines
